@@ -19,4 +19,5 @@ class MainActivity : AppCompatActivity() {
     }
     val peter =1
     val men3em = 2
+    val rahma=3
 }
