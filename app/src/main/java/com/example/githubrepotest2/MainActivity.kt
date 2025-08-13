@@ -21,4 +21,6 @@ class MainActivity : AppCompatActivity() {
     val men3em = 2
     val rahma=3
     val peter2 =2
+    val aya =2
+
 }
