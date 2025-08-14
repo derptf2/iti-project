@@ -2,4 +2,23 @@
     <string name="app_name">github repo test 2</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="welcome">Welcome</string>
+    <string name="no_favorites_yet">No favorites yet</string>
+    <string name="favorites">Favorites</string>
+    <string name="search_meals">Search meals…</string>
+    <string name="recipe_treasures_is_an_android_app_for_food_lovers_to_discover_save_and_explore_a_wide_variety_of_delicious_meal_recipes_you_can_watch_cooking_videos_save_your_favorite_meals_and_easily_search_for_recipes_using_our_smart_search_feature">Recipe Treasures is an Android app for food lovers to discover, save, and explore a wide variety of delicious meal recipes. You can watch cooking videos, save your favorite meals, and easily search for recipes using our smart search feature.</string>
+    <string name="about">About</string>
+    <string name="home">Home</string>
+    <string name="this_application_was_developed_by_our_dedicated_team_to_provide_an_efficient_way_to_manage_products_and_streamline_your_shopping_experience">This application was developed by our dedicated team to provide an efficient way to manage products and streamline your shopping experience.</string>
+    <string name="app_creators">App Creators :</string>
+    <string name="abdelmoneim_mahmoud_abdelmoneim">Abdelmoneim Mahmoud Abdelmoneim</string>
+    <string name="abdelmoneimmahmoud2005_gmail_com">abdelmoneimmahmoud2005@gmail.com</string>
+    <string name="peter_ihab_farouk_youssef">Peter Ihab Farouk Youssef</string>
+    <string name="derp_gp1_gmail_com">derp.gp1@gmail.com</string>
+    <string name="rahma_atef_hussein_abdullah">Rahma Atef Hussein Abdullah</string>
+    <string name="atefrahma443_gmail_com">atefrahma443@gmail.com</string>
+    <string name="aya_mohammad_gala">Aya Mohammad Gala</string>
+    <string name="ayamohamed112003_gmail_com">ayamohamed112003@gmail.com</string>
+    <string name="version_1_0_0">Version 1.0.0</string>
+    <string name="logo">logo</string>
 </resources>
