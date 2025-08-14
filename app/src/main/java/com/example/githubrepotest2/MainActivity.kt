@@ -17,10 +17,5 @@ class MainActivity : AppCompatActivity() {
             insets
         }
     }
-    val peter =1
-    val men3em = 2
-    val rahma=3
-    val peter2 =2
-    val ayaaa =2
 
 }
