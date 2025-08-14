@@ -7,27 +7,27 @@
 
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.example.githubrepotest2.HomeFragment"
+        android:name="com.example.githubrepotest2.main.HomeFragment"
         android:label="fragment_home"
         tools:layout="@layout/fragment_home" />
     <fragment
         android:id="@+id/searchFragment"
-        android:name="com.example.githubrepotest2.SearchFragment"
+        android:name="com.example.githubrepotest2.main.SearchFragment"
         android:label="fragment_search"
         tools:layout="@layout/fragment_search" />
     <fragment
         android:id="@+id/favouritesFragment"
-        android:name="com.example.githubrepotest2.FavouritesFragment"
+        android:name="com.example.githubrepotest2.main.FavouritesFragment"
         android:label="fragment_favourites"
         tools:layout="@layout/fragment_favourites" />
     <fragment
         android:id="@+id/detailsFragment"
-        android:name="com.example.githubrepotest2.DetailsFragment"
+        android:name="com.example.githubrepotest2.main.DetailsFragment"
         android:label="fragment_details"
         tools:layout="@layout/fragment_details" />
     <fragment
         android:id="@+id/aboutFragment"
-        android:name="com.example.githubrepotest2.aboutFragment"
+        android:name="com.example.githubrepotest2.main.aboutFragment"
         android:label="fragment_about"
         tools:layout="@layout/fragment_about" />
 </navigation>
