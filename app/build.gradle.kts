@@ -73,4 +73,7 @@ dependencies {
     ksp("androidx.room:room-compiler:2.7.2")
     implementation("androidx.room:room-ktx:2.7.2")
     testImplementation ("androidx.room:room-testing:2.7.2")
+
+    implementation("com.airbnb.android:lottie:6.6.6")
+    implementation("androidx.media3:media3-exoplayer:1.8.0")
 }
