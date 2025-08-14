@@ -7,17 +7,17 @@
 
     <fragment
         android:id="@+id/splashFragment"
-        android:name="com.example.githubrepotest2.SplashFragment"
+        android:name="com.example.githubrepotest2.auth.SplashFragment"
         android:label="fragment_splash"
         tools:layout="@layout/fragment_splash" />
     <fragment
         android:id="@+id/loginFragment"
-        android:name="com.example.githubrepotest2.LoginFragment"
+        android:name="com.example.githubrepotest2.auth.LoginFragment"
         android:label="fragment_login"
         tools:layout="@layout/fragment_login" />
     <fragment
         android:id="@+id/registerFragment"
-        android:name="com.example.githubrepotest2.RegisterFragment"
+        android:name="com.example.githubrepotest2.auth.RegisterFragment"
         android:label="fragment_register"
         tools:layout="@layout/fragment_register" />
 </navigation>
