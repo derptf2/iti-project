@@ -1,25 +1,71 @@
 package com.example.githubrepotest2.auth.loginfragment
 
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
+import android.widget.Toast
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.Observer
+import androidx.navigation.fragment.findNavController
 import com.example.githubrepotest2.R
+import com.example.githubrepotest2.RecipeActivity
+import com.example.githubrepotest2.dataManagement.AppDatabase
+
 
 class LoginFragment : Fragment() {
 
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-    }
+    private lateinit var emailEditText: EditText
+    private lateinit var passwordEditText: EditText
+    private lateinit var loginButton: Button
+    private lateinit var registerText: TextView
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_login, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        emailEditText = view.findViewById(R.id.etEmail)
+        passwordEditText = view.findViewById(R.id.etPassword)
+        loginButton = view.findViewById(R.id.btnLogin)
+        registerText = view.findViewById(R.id.tvGoRegister)
+
+        val sharedPref = requireActivity().getSharedPreferences("MyPrefs", Context.MODE_PRIVATE)
+        val userDao = AppDatabase.getDatabase(requireContext()).userDao()
+
+        loginButton.setOnClickListener {
+            val email = emailEditText.text.toString().trim()
+            val password = passwordEditText.text.toString().trim()
+
+            if (email.isNotEmpty() && password.isNotEmpty()) {
+                userDao.getUser(email).observe(viewLifecycleOwner, Observer { user ->
+                    if (user != null && user.password == password) {
+                        sharedPref.edit().putBoolean("isLoggedIn", true).apply()
+                        sharedPref.edit().putString("userEmail", user.email).apply()
+
+                        startActivity(Intent(requireContext(), RecipeActivity::class.java))
+                        requireActivity().finish()
+                    } else {
+                        Toast.makeText(requireContext(), "Invalid email or password", Toast.LENGTH_SHORT).show()
+                    }
+                })
+            } else {
+                Toast.makeText(requireContext(), "Please fill all fields", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        registerText.setOnClickListener {
+            findNavController().navigate(R.id.action_loginFragment_to_registerFragment)
+        }
     }
 }

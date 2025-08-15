@@ -1,24 +1,69 @@
 package com.example.githubrepotest2.auth.registerfragment
+
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
+import android.widget.Toast
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import com.example.githubrepotest2.R
+import com.example.githubrepotest2.dataManagement.AppDatabase
+import com.example.githubrepotest2.dataManagement.model.UserEntity
+import kotlinx.coroutines.launch
 
 class RegisterFragment : Fragment() {
 
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-    }
+    private lateinit var emailEditText: EditText
+    private lateinit var passwordEditText: EditText
+    private lateinit var registerButton: Button
+    private lateinit var loginText: TextView
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_register, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        emailEditText = view.findViewById(R.id.etEmail)
+        passwordEditText = view.findViewById(R.id.etPassword)
+        registerButton = view.findViewById(R.id.btnRegister)
+        loginText = view.findViewById(R.id.tvGoLogin)
+
+        val userDao = AppDatabase.getDatabase(requireContext()).userDao()
+
+        registerButton.setOnClickListener {
+            val email = emailEditText.text.toString().trim()
+            val password = passwordEditText.text.toString().trim()
+
+            if (email.isNotEmpty() && password.isNotEmpty()) {
+                userDao.getUser(email).observe(viewLifecycleOwner, Observer { existingUser ->
+                    if (existingUser == null) {
+                        lifecycleScope.launch {
+                            userDao.upsertUser(UserEntity(email, password))
+                        }
+                        Toast.makeText(requireContext(), "Registered successfully!", Toast.LENGTH_SHORT).show()
+                        findNavController().navigate(R.id.action_registerFragment_to_loginFragment)
+                    } else {
+                        Toast.makeText(requireContext(), "Email already exists", Toast.LENGTH_SHORT).show()
+                    }
+                })
+            } else {
+                Toast.makeText(requireContext(), "Please fill all fields", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        loginText.setOnClickListener {
+            findNavController().navigate(R.id.action_registerFragment_to_loginFragment)
+        }
     }
 }
