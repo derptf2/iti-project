@@ -1,14 +1,123 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".main.aboutFragment">
+    android:padding="1dp">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
-</FrameLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="130dp"
+            android:text="@string/about"
+            android:gravity="center"
+            android:textSize="35sp"
+            android:textStyle="bold"
+             />
+
+        <ImageView
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:contentDescription="@string/logo"
+            android:src="@drawable/logo"
+            android:layout_gravity="center"
+            android:layout_marginBottom="10dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="@string/version_1_0_0"
+            android:gravity="center"
+            android:textSize="16sp"
+            android:layout_marginBottom="10dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="@string/this_application_was_developed_by_our_dedicated_team_to_provide_an_efficient_way_to_manage_products_and_streamline_your_shopping_experience"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:layout_marginBottom="40dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="@string/app_creators"
+            android:paddingHorizontal="10dp"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="5dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="@string/abdelmoneim_mahmoud_abdelmoneim"
+            android:paddingHorizontal="10dp"
+            android:textStyle="bold"
+            android:textSize="16sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:focusable="true"
+            android:text="@string/abdelmoneimmahmoud2005_gmail_com"
+            android:textColor="@android:color/holo_blue_dark"
+            android:paddingHorizontal="10dp"
+            android:clickable="true" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="@string/peter_ihab_farouk_youssef"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:paddingHorizontal="10dp"
+            android:layout_marginTop="5dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:focusable="true"
+            android:text="@string/derp_gp1_gmail_com"
+            android:paddingHorizontal="10dp"
+            android:textColor="@android:color/holo_blue_dark"
+            android:clickable="true"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="@string/rahma_atef_hussein_abdullah"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:paddingHorizontal="10dp"
+            android:layout_marginTop="5dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:focusable="true"
+            android:text="@string/atefrahma443_gmail_com"
+            android:paddingHorizontal="10dp"
+            android:textColor="@android:color/holo_blue_dark"
+            android:clickable="true" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="@string/aya_mohammad_gala"
+            android:paddingHorizontal="10dp"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:layout_marginTop="5dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:focusable="true"
+            android:paddingHorizontal="10dp"
+            android:text="@string/ayamohamed112003_gmail_com"
+            android:textColor="@android:color/holo_blue_dark"
+            android:clickable="true" />
+
+    </LinearLayout>
+</ScrollView>
