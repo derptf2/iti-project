@@ -4,7 +4,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.githubrepotest2.dataManagement.data.Meal
+import com.example.githubrepotest2.dataManagement.model.Meal
 import com.example.githubrepotest2.dataManagement.model.FavouriteEntity
 import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import kotlinx.coroutines.Dispatchers

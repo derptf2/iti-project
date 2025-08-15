@@ -5,6 +5,7 @@ import com.example.githubrepotest2.dataManagement.data.listItems.ListResponse
 import com.example.githubrepotest2.dataManagement.data.listItems.AreaItem
 import com.example.githubrepotest2.dataManagement.data.listItems.CategoryItem
 import com.example.githubrepotest2.dataManagement.data.listItems.IngredientItem
+import com.example.githubrepotest2.dataManagement.model.Meal
 import retrofit2.http.GET
 import retrofit2.http.Query
 

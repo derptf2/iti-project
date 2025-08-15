@@ -5,7 +5,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.githubrepotest2.dataManagement.data.Meal
+import com.example.githubrepotest2.dataManagement.model.Meal
 import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -16,7 +16,7 @@ class RecipeDetailsViewModel (private val repo: FavouriteRepo) : ViewModel() {
 
     fun getUserFavourites(email:String,meals: Meal){
         viewModelScope.launch(Dispatchers.IO) {
-            _userFavorites.postValue(repo.checkMeal(email,meals.id)!=null)
+            _userFavorites.postValue(repo.checkMeal(email,meals.idMeal)!=null)
         }
 
     }

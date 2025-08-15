@@ -1,7 +1,7 @@
 package com.example.githubrepotest2.dataManagement.repo
 
 import androidx.lifecycle.LiveData
-import com.example.githubrepotest2.dataManagement.database.UserDao
+import com.example.githubrepotest2.dataManagement.dao.UserDao
 import com.example.githubrepotest2.dataManagement.model.UserEntity
 
 class UserRepo(private val dao : UserDao) {

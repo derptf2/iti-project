@@ -1,7 +1,7 @@
 package com.example.githubrepotest2.dataManagement.repo
 
 import com.example.githubrepotest2.dataManagement.data.Api
-import com.example.githubrepotest2.dataManagement.data.Meal
+import com.example.githubrepotest2.dataManagement.model.Meal
 import com.example.githubrepotest2.dataManagement.data.MealResponse
 import com.example.githubrepotest2.dataManagement.data.MealsEndPoint
 import com.example.githubrepotest2.dataManagement.data.listItems.FilterResponse

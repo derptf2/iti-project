@@ -1,4 +1,4 @@
-package com.example.githubrepotest2.dataManagement.database
+package com.example.githubrepotest2.dataManagement.dao
 
 import androidx.lifecycle.LiveData
 import androidx.room.Dao
