@@ -35,4 +35,5 @@ class RecipeViewModelFactory(private val repo: MealRepository) : ViewModelProvid
         else
             throw IllegalArgumentException("Unknown ViewModel class")
     }
+
 }

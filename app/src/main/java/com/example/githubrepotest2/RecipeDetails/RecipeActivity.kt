@@ -31,6 +31,7 @@ class RecipeActivity : AppCompatActivity() {
 
 
 
+
         viewModel.getMealById(mealId)
     }
 }
