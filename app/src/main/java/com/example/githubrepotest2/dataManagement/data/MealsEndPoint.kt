@@ -1,8 +1,7 @@
 package com.example.githubrepotest2.dataManagement.data
 
-import com.example.githubrepotest2.dataManagement.data.categories.Category
-import com.example.githubrepotest2.dataManagement.data.categories.FilterResponse
-import com.example.githubrepotest2.dataManagement.data.categories.ListResponse
+import com.example.githubrepotest2.dataManagement.data.listItems.FilterResponse
+import com.example.githubrepotest2.dataManagement.data.listItems.ListResponse
 import com.example.githubrepotest2.dataManagement.data.listItems.AreaItem
 import com.example.githubrepotest2.dataManagement.data.listItems.CategoryItem
 import com.example.githubrepotest2.dataManagement.data.listItems.IngredientItem
@@ -12,7 +11,7 @@ import retrofit2.http.Query
 interface MealsEndPoint {
     // Basic searches
     @GET("search.php")
-    suspend fun searchMealsByName(@Query("s") name: String): MealResponse
+    suspend fun searchMealByName(@Query("s") name: String): MealResponse
 
     @GET("search.php")
     suspend fun searchMealsByFirstLetter(@Query("f") letter: String): List<Meal>
@@ -22,10 +21,10 @@ interface MealsEndPoint {
     suspend fun lookupMealById(@Query("i") id: String): Meal
 
     @GET("random.php")
-    suspend fun getRandomMeal(): Meal
+    suspend fun getRandomMeal(): MealResponse
 
     @GET("categories.php")
-    suspend fun getAllCategories(): List<Category>
+    suspend fun getAllCategories(): ListResponse<CategoryItem>
 
 
     @GET("list.php")

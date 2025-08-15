@@ -1,15 +1,20 @@
-package com.example.githubrepotest2.dataManagement.data
+package com.example.githubrepotest2.dataManagement.repo
 
-import com.example.githubrepotest2.dataManagement.data.categories.Category
-import com.example.githubrepotest2.dataManagement.data.categories.FilterResponse
-import com.example.githubrepotest2.dataManagement.data.categories.ListResponse
+import com.example.githubrepotest2.dataManagement.data.Api
+import com.example.githubrepotest2.dataManagement.data.Meal
+import com.example.githubrepotest2.dataManagement.data.MealResponse
+import com.example.githubrepotest2.dataManagement.data.MealsEndPoint
+import com.example.githubrepotest2.dataManagement.data.listItems.FilterResponse
+import com.example.githubrepotest2.dataManagement.data.listItems.ListResponse
 import com.example.githubrepotest2.dataManagement.data.listItems.AreaItem
 import com.example.githubrepotest2.dataManagement.data.listItems.CategoryItem
 import com.example.githubrepotest2.dataManagement.data.listItems.IngredientItem
+import retrofit2.Response
 
 class MealRepository(private val apiService: Api): MealsEndPoint {
-    override suspend fun searchMealsByName(name: String): MealResponse {
-        return apiService.mealEndpoint.searchMealsByName(name)
+
+    override suspend fun searchMealByName(name: String): MealResponse {
+        return apiService.mealEndpoint.searchMealByName(name)
     }
 
 
@@ -22,14 +27,15 @@ class MealRepository(private val apiService: Api): MealsEndPoint {
         return  apiService.mealEndpoint.lookupMealById(id)
     }
 
-    override suspend fun getRandomMeal(): Meal {
-        return  apiService.mealEndpoint.getRandomMeal()
+    override suspend fun getRandomMeal(): MealResponse {
+        return apiService.mealEndpoint.getRandomMeal()
     }
 
     // Categories
-    override suspend fun getAllCategories(): List<Category> {
-        return  apiService.mealEndpoint.getAllCategories()
+    override suspend fun getAllCategories(): ListResponse<CategoryItem> {
+        return apiService.mealEndpoint.getAllCategories()
     }
+
 
     // Lists
     override suspend fun listCategories(categoryName: String): ListResponse<CategoryItem> {
