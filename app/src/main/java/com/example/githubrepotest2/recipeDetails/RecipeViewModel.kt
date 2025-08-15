@@ -28,12 +28,3 @@ class RecipeViewModel(private val repo: MealRepository) : ViewModel() {
         }
     }
 }
-class RecipeViewModelFactory(private val repo: MealRepository) : ViewModelProvider.Factory {
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return if (modelClass.isAssignableFrom(RecipeViewModel::class.java))
-            RecipeViewModel(repo) as T
-        else
-            throw IllegalArgumentException("Unknown ViewModel class")
-    }
-
-}
