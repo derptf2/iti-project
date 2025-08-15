@@ -1,4 +1,4 @@
-package com.example.githubrepotest2.RecipeDetails
+package com.example.githubrepotest2.recipeDetails
 
 import android.view.LayoutInflater
 import android.view.View

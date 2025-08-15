@@ -1,12 +1,12 @@
-package com.example.githubrepotest2.RecipeDetails
+package com.example.githubrepotest2.recipeDetails
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.githubrepotest2.dataManagement.data.Meal
-import com.example.githubrepotest2.dataManagement.data.MealRepository
+import com.example.githubrepotest2.dataManagement.model.Meal
+import com.example.githubrepotest2.dataManagement.repo.MealRepository
 import kotlinx.coroutines.launch
 
 class RecipeViewModel(private val repo: MealRepository) : ViewModel() {
@@ -21,7 +21,7 @@ class RecipeViewModel(private val repo: MealRepository) : ViewModel() {
             try {
                 _error.value = null
                 val result = repo.lookupMealById(id)
-                _meal.value = result ?: throw Exception("Meal not found")
+                _meal.value = result
             } catch (e: Exception) {
                 _error.value = "Failed to load meal: ${e.message}"
             }

@@ -42,7 +42,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
         gifSearch.visibility = View.VISIBLE
 
         Glide.with(this)
-            .asGif()
+            .asDrawable()
             .load(R.drawable.ic_search2_foreground)
             .into(gifSearch)
 
@@ -56,8 +56,8 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
                     gifSearch.visibility = View.VISIBLE
                     rvSearch.visibility = View.GONE
                 } else {
-                    gifSearch.visibility = View.GONE
-                    rvSearch.visibility = View.VISIBLE
+                    gifSearch.visibility = View.VISIBLE
+                    rvSearch.visibility = View.GONE
                 }
                 return true
             }

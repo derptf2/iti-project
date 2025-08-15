@@ -30,8 +30,8 @@ class RecipeActivity : AppCompatActivity() {
 
         bottomNavigationView.setupWithNavController(navController)
 
-        val binding = ActivityRecipeBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+//        val binding = ActivityRecipeBinding.inflate(layoutInflater)
+//        setContentView(binding.root)
 
         val mealId = intent.getStringExtra("meal_id") ?: return
 
