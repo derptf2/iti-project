@@ -1,4 +1,4 @@
-package com.example.githubrepotest2.main
+package com.example.githubrepotest2.Fragments.searchFragment
 
 import android.os.Bundle
 import androidx.fragment.app.Fragment

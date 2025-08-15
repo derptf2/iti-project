@@ -1,4 +1,4 @@
-package com.example.githubrepotest2.main
+package com.example.githubrepotest2.Fragments.favouritesFragment
 
 import android.os.Bundle
 import androidx.fragment.app.Fragment
@@ -8,7 +8,7 @@ import android.view.ViewGroup
 import com.example.githubrepotest2.R
 private const val ARG_PARAM1 = "param1"
 private const val ARG_PARAM2 = "param2"
-class HomeFragment : Fragment(R.layout.fragment_home) {
+class FavouritesFragment : Fragment(R.layout.fragment_favourites) {
     private var param1: String? = null
     private var param2: String? = null
 
@@ -25,11 +25,11 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_home, container, false)
+        return inflater.inflate(R.layout.fragment_favourites, container, false)
     }
 
         fun newInstance(param1: String, param2: String) =
-            HomeFragment().apply {
+            FavouritesFragment().apply {
                 arguments = Bundle().apply {
                     putString(ARG_PARAM1, param1)
                     putString(ARG_PARAM2, param2)

@@ -1,4 +1,4 @@
-package com.example.githubrepotest2.dataManagement.data.categories
+package com.example.githubrepotest2.dataManagement.data.listItems
 
 import com.google.gson.annotations.SerializedName
 
