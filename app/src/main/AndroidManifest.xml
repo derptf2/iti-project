@@ -14,8 +14,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.GithubRepoTest2">
         <activity
-            android:name=".RecipeDetails.RecipeActivity"
-            android:exported="true" >
             android:name=".RecipeActivity"
             android:exported="true" >
             <intent-filter>
