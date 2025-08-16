@@ -17,10 +17,10 @@ class RecipeAdapter(
 ) : RecyclerView.Adapter<RecipeAdapter.RecipeViewHolder>() {
 
     inner class RecipeViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val imageRecipe: ImageView = itemView.findViewById(R.id.imageRecipe)
-        val tvRecipeName: TextView = itemView.findViewById(R.id.tvRecipeName)
-        val tvRecipeDescription: TextView = itemView.findViewById(R.id.tvRecipeDescription)
+        val mealThumb: ImageView = itemView.findViewById(R.id.ivMealThumb)
+        val mealName: TextView = itemView.findViewById(R.id.tvMealName)
         val imgFavorite: ImageView = itemView.findViewById(R.id.imgFavorite)
+        val tag: TextView = itemView.findViewById(R.id.tvTag)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecipeViewHolder {
@@ -32,12 +32,11 @@ class RecipeAdapter(
     override fun onBindViewHolder(holder: RecipeViewHolder, position: Int) {
         val recipe = recipes[position]
 
-        holder.tvRecipeName.text = recipe.name
-        holder.tvRecipeDescription.text = recipe.description
+        holder.mealName.text = recipe.name
 
         Glide.with(holder.itemView.context)
             .load(recipe.imageUrl)
-            .into(holder.imageRecipe)
+            .into(holder.mealThumb)
 
         if (recipe.isFavorite) {
             holder.imgFavorite.setImageResource(R.drawable.ic_favorite_filled)

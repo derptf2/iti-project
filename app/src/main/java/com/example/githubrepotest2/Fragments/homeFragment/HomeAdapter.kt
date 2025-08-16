@@ -17,10 +17,10 @@ class HomeAdapter(
 ) : RecyclerView.Adapter<HomeAdapter.MealViewHolder>() {
 
     inner class MealViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val recipeImage: ImageView = itemView.findViewById(R.id.imageRecipe)
-        val recipeName: TextView = itemView.findViewById(R.id.tvRecipeName)
-        val recipeDescription: TextView = itemView.findViewById(R.id.tvRecipeDescription)
+        val mealThumb: ImageView = itemView.findViewById(R.id.ivMealThumb)
+        val mealName: TextView = itemView.findViewById(R.id.tvMealName)
         val favoriteIcon: ImageView = itemView.findViewById(R.id.imgFavorite)
+        val tag: TextView = itemView.findViewById(R.id.tvTag)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MealViewHolder {
@@ -35,14 +35,12 @@ class HomeAdapter(
         // Load recipe image
         Glide.with(holder.itemView.context)
             .load(meal.thumbnail)
-            .into(holder.recipeImage)
+            .centerCrop()
+            .into(holder.mealThumb)
 
         // Set recipe name
-        holder.recipeName.text = meal.mealName
-
-        // Set recipe description (using category and area as description)
-        val description = "${meal.category} • ${meal.area}"
-        holder.recipeDescription.text = description
+        holder.mealName.text = meal.mealName
+        holder.tag.text = meal.tags
 
         // Update favorite icon
         updateFavoriteIcon(holder, meal)
