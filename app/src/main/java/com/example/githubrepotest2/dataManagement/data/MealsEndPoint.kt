@@ -11,35 +11,35 @@ import retrofit2.http.Query
 
 interface MealsEndPoint {
     // Basic searches
-    @GET("search.php")
+    @GET("api/json/v1/1/search.php")
     suspend fun searchMealByName(@Query("s") name: String): MealResponse
 
     @GET("search.php")
     suspend fun searchMealsByFirstLetter(@Query("f") letter: String): List<Meal>
 
     // Lookups
-    @GET("lookup.php")
+    @GET("api/json/v1/1/lookup.php")
     suspend fun lookupMealById(@Query("i") id: String): Meal
 
-    @GET("random.php")
+    @GET("api/json/v1/1/random.php")
     suspend fun getRandomMeal(): MealResponse
 
-    @GET("categories.php")
+    @GET("api/json/v1/1/categories.php")
     suspend fun getAllCategories(): ListResponse<CategoryItem>
 
 
     @GET("list.php")
     suspend fun listCategories(@Query("c") c: String = "list"): ListResponse<CategoryItem>
-    @GET("list.php")
+    @GET("api/json/v1/1/list.php")
     suspend fun listAreas(@Query("a") a: String = "list"): ListResponse<AreaItem>
     @GET("list.php")
     suspend fun listIngredients(@Query("i") i: String = "list"): ListResponse<IngredientItem>
 
 
 
-    @GET("filter.php")
+    @GET("api/json/v1/1/filter.php")
     suspend fun filterByCategory (@Query("c")c: String = "filter"): FilterResponse<Meal>
-    @GET("filter.php")
+    @GET("api/json/v1/1/filter.php")
     suspend fun filterByArea (@Query("c")c: String = "filter"): FilterResponse<Meal>
     @GET("filter.php")
     suspend fun filterByIngredient (@Query("c")c: String = "filter"): FilterResponse<Meal>

@@ -20,10 +20,8 @@ interface FavouriteDao {
 
     @Query("SELECT EXISTS(SELECT 1 FROM Favourite WHERE email = :email AND mealID = :mealID)")
     suspend fun checkMeal(email: String, mealID: String): Boolean
-
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertFavourite(favourite: FavouriteEntity)
-
+    @Upsert
+    suspend fun upsertFavourite(fav: FavouriteEntity)
     @Query("DELETE FROM Favourite WHERE email = :email AND mealID = :mealID")
     suspend fun deleteFavourite(email: String, mealID: String)
 }

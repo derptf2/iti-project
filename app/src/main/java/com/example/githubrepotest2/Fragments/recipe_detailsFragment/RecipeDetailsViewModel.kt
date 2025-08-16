@@ -7,40 +7,47 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.githubrepotest2.dataManagement.model.Meal
 import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
+import com.example.githubrepotest2.dataManagement.repo.MealRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-class RecipeDetailsViewModel (private val repo: FavouriteRepo) : ViewModel() {
-    private val _userFavorites =MutableLiveData<Boolean>()
-    val userFavorites:LiveData<Boolean> get() = _userFavorites
+class RecipeDetailsViewModel (private val favRepo: FavouriteRepo,
+                              private val mealRepo: MealRepository) : ViewModel() {
+    private val _userFavorites =MutableLiveData<List<Meal>>()
+    val userFavorites:LiveData<List<Meal>>
+        get() = _userFavorites
 
-    fun getUserFavourites(email:String,meals: Meal){
-        viewModelScope.launch(Dispatchers.IO) {
-            _userFavorites.postValue(repo.checkMeal(email,meals.idMeal)!=null)
+    private val _meal = MutableLiveData<Meal>()
+    val meal: LiveData<Meal>
+        get() = _meal
+
+    fun getMealById(id: String){
+        viewModelScope.launch {
+            val list : Meal = mealRepo.lookupMealById(id)
+            _meal.postValue(list)
+        }
+    }
+
+
+    fun getUserFavourites(email:String){
+        viewModelScope.launch {
+            val list : List<Meal> = favRepo.getFavourites(email)
+            _userFavorites.postValue(list)
         }
 
     }
-    fun insertFavourite(meal: Meal,email: String){
-        viewModelScope.launch(Dispatchers.IO) {
-            try {
-                repo.upsertFavourite(meal,email)
-                getUserFavourites(email,meal)
-            }
-            catch (e:Exception){
-                Log.d("safwa","error in inserting user favourites")
-            }
-
+    fun insertFavourite(meal: Meal, email: String) {
+        viewModelScope.launch {
+            favRepo.upsertFavourite(meal, email)
+            getUserFavourites(email) // refresh list
         }
-
     }
+
+
     fun deleteUserFavourite(meal:Meal,email: String){
-        viewModelScope.launch(Dispatchers.IO){
-            try{
-                repo.deleteFavourite(meal, email)
-                getUserFavourites(email,meal)
-            }catch (e:Exception){
-                Log.d("safwa","error in deleting user favourite item")
-            }
+        viewModelScope.launch{
+            favRepo.deleteFavourite(meal, email)
+            getUserFavourites(email)
         }
     }
 

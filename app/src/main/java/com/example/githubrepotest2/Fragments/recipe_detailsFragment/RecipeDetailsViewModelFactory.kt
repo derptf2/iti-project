@@ -2,12 +2,14 @@ package com.example.githubrepotest2.Fragments.recipe_detailsFragment
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import com.example.githubrepotest2.dataManagement.model.Meal
 import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
+import com.example.githubrepotest2.dataManagement.repo.MealRepository
 
-class RecipeViewModelFactory (private val repo: FavouriteRepo) : ViewModelProvider.Factory {
+class RecipeDetailsViewModelFactory (private val repo: FavouriteRepo,private val mealRepo: MealRepository) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return if (modelClass.isAssignableFrom(RecipeDetailsViewModel::class.java)) {
-            RecipeDetailsViewModel(repo) as T
+            RecipeDetailsViewModel(repo,mealRepo) as T
         } else {
             throw IllegalArgumentException("Unknown ViewModel class")
         }
