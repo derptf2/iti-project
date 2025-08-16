@@ -11,13 +11,15 @@ import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.example.githubrepotest2.dataManagement.data.Api
-import com.example.githubrepotest2.dataManagement.repo.MealRepository
+//import com.example.githubrepotest2.dataManagement.repo.MealRepository
 import com.example.githubrepotest2.databinding.ActivityRecipeBinding
 
 class RecipeActivity : AppCompatActivity() {
-    val repo by lazy {
+
+
+  /*  val repo by lazy {
         MealRepository(Api)
-    }
+    }*/
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -30,10 +32,10 @@ class RecipeActivity : AppCompatActivity() {
 
         bottomNavigationView.setupWithNavController(navController)
 
-//        val binding = ActivityRecipeBinding.inflate(layoutInflater)
-//        setContentView(binding.root)
+      /* val binding = ActivityRecipeBinding.inflate(layoutInflater)
+        setContentView(binding.root)*/
 
-        val mealId = intent.getStringExtra("meal_id") ?: return
+        /*val mealId = intent.getStringExtra("meal_id") ?: return*/
 
 //        viewModel.meal.observe(this) { meal ->
 //            meal?.let {

@@ -24,7 +24,9 @@
     <string name="search">Search</string>
     <string name="favorite_icon">favorite_icon</string>
     <string name="recipe_name">Recipe Name</string>
-    <string name="short_description_here">Short description here...</string>
+    <string name="short_description_here">Short description here…</string>
     <string name="description_meal_here">description_meal_here</string>
     <string name="searching">searching</string>
+    <string name="image_of_recipe">image of recipe</string>
+    <string name="favorite_iconn">Favorite icon</string>
 </resources>

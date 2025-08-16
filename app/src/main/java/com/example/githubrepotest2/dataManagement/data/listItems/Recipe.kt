@@ -4,9 +4,11 @@ import com.example.githubrepotest2.dataManagement.model.Meal
 
 data class Recipe(
     val id: String,
-    val name: String?,
+    val name: String,
     val description: String?,
+    val source: String?,
     val imageUrl: String?,
+
     var isFavorite: Boolean = false
 )
 
@@ -16,6 +18,7 @@ fun Meal.toRecipe(): Recipe {
         name = this.mealName ,
         description = this.instructions ,
         imageUrl = this.thumbnail ,
-        isFavorite = this.isFavorite
+        source = this.area,
+        isFavorite = false
     )
 }
