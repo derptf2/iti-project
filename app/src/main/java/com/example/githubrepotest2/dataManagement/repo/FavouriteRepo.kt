@@ -6,7 +6,7 @@ import com.example.githubrepotest2.dataManagement.dao.MealDao
 import com.example.githubrepotest2.dataManagement.model.FavouriteEntity
 
 class FavouriteRepo(private val favouriteDao: FavouriteDao, private val mealDao: MealDao) {
-    suspend fun getFavourites(email: String): List<Meal> {
+    suspend fun getFavourites(email: String?): List<Meal> {
         return favouriteDao.getFavourites(email)
     }
 

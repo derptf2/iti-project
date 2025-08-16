@@ -20,14 +20,16 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     private val binding get() = _binding!!
 
     private val viewModel: HomeViewModel by viewModels {
+        val application = requireActivity().application
         HomeViewModelFactory(
+            application = application,
             mealRepo = MealRepository(Api),
             favRepo = FavouriteRepo(
-                AppDatabase.getDatabase(requireContext()).favoriteDao(),
-                AppDatabase.getDatabase(requireContext()).mealDao()
+                AppDatabase.getDatabase(application).favoriteDao(),
+                AppDatabase.getDatabase(application).mealDao()
             ),
-            userRepo = UserRepo(AppDatabase.getDatabase(requireContext()).userDao()),
-            sharedPreferences = requireContext().getSharedPreferences("user", Context.MODE_PRIVATE)
+            userRepo = UserRepo(AppDatabase.getDatabase(application).userDao()),
+            sharedPreferences = application.getSharedPreferences("user", Context.MODE_PRIVATE),
         )
     }
 

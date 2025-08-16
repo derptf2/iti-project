@@ -16,7 +16,7 @@ interface FavouriteDao {
         INNER JOIN Favourite f ON m.idMeal = f.mealID
         WHERE f.email = :email
     """)
-    suspend fun getFavourites(email: String): List<Meal>
+    suspend fun getFavourites(email: String?): List<Meal>
 
     @Query("SELECT EXISTS(SELECT 1 FROM Favourite WHERE email = :email AND mealID = :mealID)")
     suspend fun checkMeal(email: String, mealID: String): Boolean
