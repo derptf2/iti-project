@@ -40,7 +40,7 @@ class LoginFragment : Fragment() {
         loginButton = view.findViewById(R.id.btnLogin)
         registerText = view.findViewById(R.id.tvGoRegister)
 
-        val sharedPref = requireActivity().getSharedPreferences("MyPrefs", Context.MODE_PRIVATE)
+        val sharedPref = requireActivity().getSharedPreferences("user", Context.MODE_PRIVATE)
         val userDao = AppDatabase.getDatabase(requireContext()).userDao()
 
         loginButton.setOnClickListener {
@@ -51,7 +51,7 @@ class LoginFragment : Fragment() {
                 userDao.getUser(email).observe(viewLifecycleOwner, Observer { user ->
                     if (user != null && user.password == password) {
                         sharedPref.edit().putBoolean("isLoggedIn", true).apply()
-                        sharedPref.edit().putString("userEmail", user.email).apply()
+                        sharedPref.edit().putString("user_email", user.email).apply()
 
                         startActivity(Intent(requireContext(), RecipeActivity::class.java))
                         requireActivity().finish()
