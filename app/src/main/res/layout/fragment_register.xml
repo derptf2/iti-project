@@ -16,8 +16,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="32dp"
-            android:text="REGISTER"
-            android:textColor="#FF5722"
+            android:text="Register"
+            android:textColor="@color/white"
             android:textSize="50sp"
             android:textStyle="bold" />
 
@@ -47,7 +47,6 @@
             android:layout_marginTop="24dp"
             android:background="#FF5722"
             android:text="Register"
-
             android:textSize="20sp"/>
 
         <TextView
