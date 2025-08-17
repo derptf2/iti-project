@@ -1,58 +1,75 @@
-<androidx.cardview.widget.CardView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="2dp">
-    <androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_margin="8dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="6dp"
+    android:backgroundTint="@android:color/transparent">
+
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
+        <!-- Recipe Image -->
+
+        <!-- Tag (e.g. vegetarian, high protein) -->
+
+        <!-- Title -->
+
         <ImageView
-            android:id="@+id/imageRecipe"
+            android:id="@+id/ivMealThumb"
             android:layout_width="match_parent"
-            android:layout_height="150dp"
-            android:contentDescription="@string/image_of_recipe"
-            android:scaleType="fitXY"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:srcCompat="@tools:sample/avatars" />
+            android:layout_height="180dp"
+            android:adjustViewBounds="true"
+            android:scaleType="centerCrop" />
+
 
         <TextView
-            android:id="@+id/tvRecipeName"
-            android:layout_width="wrap_content"
-            android:layout_height="0dp"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/imgFavorite"
-            tools:text="Meal Name" />
-
-        <TextView
-            android:id="@+id/tvRecipeSource"
+            android:id="@+id/tvTag"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentEnd="true"
+            android:layout_margin="8dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginEnd="7dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_tag"
+            android:padding="6dp"
+            android:text="vegetarian"
+            android:textColor="@android:color/white"
             android:textSize="12sp"
-            android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="@+id/imgFavorite"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvRecipeName"
-
-            tools:text="Recipe room" />
+            android:textStyle="bold" />
 
         <ImageView
             android:id="@+id/imgFavorite"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:contentDescription="@string/favorite_iconn"
-            android:src="@drawable/ic_favorite"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="@id/tvRecipeSource"
-            app:layout_constraintTop_toBottomOf="@+id/imageRecipe" />
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_below="@+id/tvTag"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="2dp"
+            android:layout_marginEnd="21dp"
+            android:contentDescription="@string/favorite_icon"
+            android:src="@drawable/ic_favorite">
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+        </ImageView>
 
+        <TextView
+            android:id="@+id/tvMealName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/ivMealThumb"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="-34dp"
+            android:text="Crispy Veggie and Cheese Toast"
+            android:textColor="@android:color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+
+    </RelativeLayout>
 
 </androidx.cardview.widget.CardView>

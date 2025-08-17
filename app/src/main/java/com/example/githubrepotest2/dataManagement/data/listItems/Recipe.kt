@@ -4,7 +4,7 @@ import com.example.githubrepotest2.dataManagement.model.Meal
 
 data class Recipe(
     val id: String,
-    val name: String,
+    val name: String?,
     val description: String?,
     val source: String?,
     val imageUrl: String?,

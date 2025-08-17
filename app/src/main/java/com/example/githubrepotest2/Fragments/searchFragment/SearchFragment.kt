@@ -35,8 +35,8 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
         super.onViewCreated(view, savedInstanceState)
 
         searchView = view.findViewById(R.id.searchView)
-        rvSearch = view.findViewById(R.id.rvSearch)
-        gifSearch = view.findViewById(R.id.gifSearch)
+        //rvSearch = view.findViewById(R.id.rvSearch)
+        //gifSearch = view.findViewById(R.id.gifSearch)
 
         rvSearch.visibility = View.GONE
         gifSearch.visibility = View.VISIBLE
