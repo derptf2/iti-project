@@ -1,9 +1,6 @@
 package com.example.githubrepotest2.dataManagement.dao
 
 import androidx.room.Dao
-import androidx.room.Delete
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Upsert
 import com.example.githubrepotest2.dataManagement.model.FavouriteEntity
@@ -23,5 +20,5 @@ interface FavouriteDao {
     @Upsert
     suspend fun upsertFavourite(fav: FavouriteEntity)
     @Query("DELETE FROM Favourite WHERE email = :email AND mealID = :mealID")
-    suspend fun deleteFavourite(email: String, mealID: String)
+    suspend fun deleteFavourite(email: String?, mealID: String)
 }

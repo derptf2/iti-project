@@ -9,11 +9,12 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.githubrepotest2.R
 import com.example.githubrepotest2.dataManagement.data.listItems.Recipe
+import com.example.githubrepotest2.dataManagement.model.Meal
 
 class RecipeAdapter(
-    private val recipes: MutableList<Recipe>,
-    private val onItemClick: (Recipe) -> Unit,
-    private val onFavoriteClick: (Recipe) -> Unit
+    private val recipes: MutableList<Meal>,
+    private val onItemClick: (Meal) -> Unit,
+    private val onFavoriteClick: (Meal) -> Unit
 ) : RecyclerView.Adapter<RecipeAdapter.RecipeViewHolder>() {
 
     inner class RecipeViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -32,10 +33,11 @@ class RecipeAdapter(
     override fun onBindViewHolder(holder: RecipeViewHolder, position: Int) {
         val recipe = recipes[position]
 
-        holder.mealName.text = recipe.name
+        holder.mealName.text = recipe.mealName
+        holder.tag.text = recipe.tags
 
         Glide.with(holder.itemView.context)
-            .load(recipe.imageUrl)
+            .load(recipe.thumbnail)
             .into(holder.mealThumb)
 
         if (recipe.isFavorite) {

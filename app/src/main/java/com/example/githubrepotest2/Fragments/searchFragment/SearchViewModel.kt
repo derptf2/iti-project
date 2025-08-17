@@ -83,23 +83,50 @@ class SearchViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 favRepo.upsertFavourite(meal, email)
-                getFavorites(email) // Refresh favorites list after insertion
+                getFavorites(email)
             } catch (e: Exception) {
-                Log.e("HomeViewModel", "Insert favourite failed", e)
+                Log.e("SearchVM", "Insert failed", e)
+            }
+        }
+    }
 
+    fun deleteFavourite(meal: Meal, email: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                favRepo.deleteFavourite(meal, email)
+                getFavorites(email)
+            } catch (e: Exception) {
+                Log.e("SearchVM", "Delete failed", e)
             }
         }
 
-        fun deleteFavourite(meal: Meal, email: String) {
-            viewModelScope.launch(Dispatchers.IO) {
-                try {
-                    favRepo.deleteFavourite(meal, email)
-                    getFavorites(email) // Refresh favorites list after deletion
-                } catch (e: Exception) {
-                    Log.e("HomeViewModel", "Delete favourite failed", e)
-                }
+    }
+    // In SearchViewModel
+    fun filterByArea(area: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+            _isLoading.postValue(true)
+            try {
+                val response = mealRepo.filterByArea(area)
+                _SearchList.postValue(response.meals ?: emptyList())
+            } catch (e: Exception) {
+                _errorMessage.postValue("Area filter failed: ${e.message}")
+            } finally {
+                _isLoading.postValue(false)
             }
         }
+    }
 
+    fun filterByCategory(category: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+            _isLoading.postValue(true)
+            try {
+                val response = mealRepo.filterByCategory(category)
+                _SearchList.postValue(response.meals ?: emptyList())
+            } catch (e: Exception) {
+                _errorMessage.postValue("Category filter failed: ${e.message}")
+            } finally {
+                _isLoading.postValue(false)
+            }
+        }
     }
 }
