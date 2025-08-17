@@ -1,4 +1,5 @@
-package com.example.githubrepotest2.Fragments.homeFragment
+package com.example.githubrepotest2.fragments.favouritesFragment
+
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -7,20 +8,19 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.githubrepotest2.R
-import com.example.githubrepotest2.dataManagement.data.listItems.Recipe
 import com.example.githubrepotest2.dataManagement.model.Meal
 
-class HomeAdapter(
+class FavouritesAdapter(
     private var meals: List<Meal>,
     private val onFavoriteClick: (Meal) -> Unit,
     private val onItemClick: (Meal) -> Unit
-) : RecyclerView.Adapter<HomeAdapter.MealViewHolder>() {
+) : RecyclerView.Adapter<FavouritesAdapter.MealViewHolder>() {
 
     inner class MealViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val mealThumb: ImageView = itemView.findViewById(R.id.ivMealThumb)
-        val mealName: TextView = itemView.findViewById(R.id.tvMealName)
+        val recipeImage: ImageView = itemView.findViewById(R.id.imageRecipe)
+        val recipeName: TextView = itemView.findViewById(R.id.tvRecipeName)
+        val recipeDescription: TextView = itemView.findViewById(R.id.tvRecipeDescription)
         val favoriteIcon: ImageView = itemView.findViewById(R.id.imgFavorite)
-        val tag: TextView = itemView.findViewById(R.id.tvTag)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MealViewHolder {
@@ -35,20 +35,20 @@ class HomeAdapter(
         // Load recipe image
         Glide.with(holder.itemView.context)
             .load(meal.thumbnail)
-            .centerCrop()
-            .into(holder.mealThumb)
+            .into(holder.recipeImage)
 
         // Set recipe name
-        holder.mealName.text = meal.mealName
-        holder.tag.text = meal.tags
+        holder.recipeName.text = meal.mealName
+
+        // Set recipe description (using category and area as description)
+        val description = "${meal.category} • ${meal.area}"
+        holder.recipeDescription.text = description
 
         // Update favorite icon
         updateFavoriteIcon(holder, meal)
 
 
         holder.favoriteIcon.setOnClickListener {
-            meal.isFavorite = !meal.isFavorite  // Toggle state
-            updateFavoriteIcon(holder, meal)
             onFavoriteClick(meal)
         }
 

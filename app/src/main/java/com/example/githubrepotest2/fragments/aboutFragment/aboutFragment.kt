@@ -1,4 +1,4 @@
-package com.example.githubrepotest2.Fragments.aboutFragment
+package com.example.githubrepotest2.fragments.aboutFragment
 
 import android.os.Bundle
 import androidx.fragment.app.Fragment

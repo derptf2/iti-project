@@ -3,7 +3,7 @@ package com.example.githubrepotest2.recipeDetails
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
+
 import androidx.lifecycle.viewModelScope
 import com.example.githubrepotest2.dataManagement.model.Meal
 import com.example.githubrepotest2.dataManagement.repo.MealRepository
@@ -20,10 +20,14 @@ class RecipeViewModel(private val repo: MealRepository) : ViewModel() {
         viewModelScope.launch {
             try {
                 _error.value = null
-                val result = repo.lookupMealById(id)
-                _meal.value = result
+                val response = repo.lookupMealById(id)
+                _meal.value = response.meals?.firstOrNull() ?: run {
+                    _error.value = "Meal not found"
+                    null
+                }
             } catch (e: Exception) {
                 _error.value = "Failed to load meal: ${e.message}"
+                _meal.value = null
             }
         }
     }

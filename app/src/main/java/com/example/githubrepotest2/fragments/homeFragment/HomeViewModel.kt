@@ -1,4 +1,4 @@
-package com.example.githubrepotest2.Fragments.homeFragment
+package com.example.githubrepotest2.fragments.homeFragment
 
 import android.content.SharedPreferences
 import android.util.Log
@@ -33,7 +33,7 @@ class HomeViewModel(
             val alphabet = "abcdefghijklmnopqrstuvwxyz"
             val rand = alphabet[Random.nextInt(alphabet.length)]
             val randomMealResponse = mealRepo.searchMealByName(rand.toString())
-            val randomMealItems = randomMealResponse?.meals ?: emptyList()
+            val randomMealItems = randomMealResponse.meals ?: emptyList()
 
             _randomMealList.postValue(randomMealItems)
             sharedPreferences.edit()
@@ -49,23 +49,27 @@ class HomeViewModel(
         }
     }
 
-    fun toggleFavorite(meal: Meal, email: String) { // Changed parameter to Meal
+    fun toggleFavorite(meal: Meal, email: String) {
+        Log.i("HomeViewModel", "toggleFavorite: called for ${meal.idMeal}")
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                val existingMeal = mealRepo.lookupMealById(meal.idMeal)
-                val dbMeal = existingMeal?.copy(isFavorite = !meal.isFavorite) ?: meal.copy(isFavorite = !meal.isFavorite)
+                // Get the complete meal details from API
+                val mealResponse = mealRepo.lookupMealById(meal.idMeal)
+                val completeMeal = mealResponse.meals?.firstOrNull() ?: meal
 
-                if (meal.isFavorite) {
-                    favRepo.deleteFavourite(dbMeal, email)
+                // Create updated meal with toggled favorite status
+                val updatedMeal = completeMeal.copy(isFavorite = !completeMeal.isFavorite)
+
+                if (completeMeal.isFavorite) {
+                    favRepo.deleteFavourite(updatedMeal, email)
                 } else {
-                    favRepo.upsertFavourite(dbMeal, email)
+                    favRepo.upsertFavourite(updatedMeal, email, mealRepo)
                 }
 
                 // Update the UI list
                 _randomMealList.value?.let { currentList ->
                     val updatedList = currentList.map {
-                        if (it.idMeal == meal.idMeal) it.copy(isFavorite = !it.isFavorite)
-                        else it
+                        if (it.idMeal == meal.idMeal) updatedMeal else it
                     }
                     _randomMealList.postValue(updatedList)
                 }
