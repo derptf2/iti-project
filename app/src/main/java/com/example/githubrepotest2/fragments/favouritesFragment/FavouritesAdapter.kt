@@ -19,8 +19,10 @@ class FavouritesAdapter(
     inner class MealViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val recipeImage: ImageView = itemView.findViewById(R.id.ivMealThumb)
         val recipeName: TextView = itemView.findViewById(R.id.tvMealName)
-        val recipeDescription: TextView = itemView.findViewById(R.id.tvRecipeDescription)
+
+        val recipeTag: TextView = itemView.findViewById(R.id.tvTag)
         val favoriteIcon: ImageView = itemView.findViewById(R.id.imgFavorite)
+
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MealViewHolder {
@@ -42,13 +44,14 @@ class FavouritesAdapter(
 
         // Set recipe description (using category and area as description)
         val description = "${meal.category} • ${meal.area}"
-        holder.recipeDescription.text = description
+        holder.recipeTag.text = description
 
         // Update favorite icon
         updateFavoriteIcon(holder, meal)
 
 
         holder.favoriteIcon.setOnClickListener {
+            updateFavoriteIcon(holder,meal)
             onFavoriteClick(meal)
         }
 

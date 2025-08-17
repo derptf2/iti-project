@@ -33,7 +33,7 @@ class FavouritesViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 // Get current state from database
-                val isCurrentlyFavorite = favRepo.isFavorite(email)
+                val isCurrentlyFavorite = favRepo.isFavorite(meal.idMeal, email)
 
                 if (isCurrentlyFavorite) {
                     favRepo.deleteFavourite(meal, email)
@@ -44,11 +44,24 @@ class FavouritesViewModel(
                     favRepo.upsertFavourite(completeMeal, email, mealRepo)
                 }
 
-                // Refresh the list from database
+                // Update the random meal list with new favorite status
+                _favorites.value?.let { currentList ->
+                    val updatedList = currentList.map {
+                        if (it.idMeal == meal.idMeal) {
+                            it.copy(isFavorite = !isCurrentlyFavorite)
+                        } else {
+                            it
+                        }
+                    }
+                    _favorites.postValue(updatedList)
+                }
+
+                // Also update favorites list if needed
                 getFavorites(email)
             } catch (e: Exception) {
-                Log.e("FavouritesViewModel", "Error toggling favorite", e)
+                Log.e("HomeViewModel", "Error toggling favorite", e)
             }
         }
     }
 }
+

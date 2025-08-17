@@ -19,6 +19,9 @@ interface FavouriteDao {
     suspend fun checkMeal(email: String, mealID: String): Boolean
     @Upsert
     suspend fun upsertFavourite(fav: FavouriteEntity)
+
+    @Query("SELECT * FROM Favourite WHERE email = :email AND mealId = :mealId")
+    suspend fun getFavorite(email: String, mealId: String): FavouriteEntity?
     @Query("DELETE FROM Favourite WHERE email = :email AND mealID = :mealID")
     suspend fun deleteFavourite(email: String?, mealID: String)
 }

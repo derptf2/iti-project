@@ -2,6 +2,7 @@ package com.example.githubrepotest2.fragments.favouritesFragment
 
 import android.content.Context
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.View
 import androidx.fragment.app.viewModels
@@ -30,15 +31,14 @@ class FavouritesFragment : Fragment(R.layout.fragment_favourites) {
         )
     }
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        Log.i("tag", "onViewCreated:done ")
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentFavouritesBinding.bind(view)
 
         setupAdapter()
         setupObservers()
 
-        if (viewModel.favorites.value.isNullOrEmpty()) {
             viewModel.getFavorites(getCurrentUserEmail())
-        }
     }
     private fun setupAdapter() {
         favouritesAdapter = FavouritesAdapter(
@@ -84,6 +84,7 @@ class FavouritesFragment : Fragment(R.layout.fragment_favourites) {
     private lateinit var favouritesAdapter: FavouritesAdapter
 
     override fun onDestroyView() {
+        Log.i("tag", "onDestroyView:done ")
         super.onDestroyView()
         _binding = null
     }

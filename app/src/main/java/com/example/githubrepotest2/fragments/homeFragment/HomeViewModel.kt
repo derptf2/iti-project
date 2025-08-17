@@ -6,10 +6,12 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.githubrepotest2.R
 import com.example.githubrepotest2.dataManagement.model.Meal
 import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import com.example.githubrepotest2.dataManagement.repo.MealRepository
 import com.example.githubrepotest2.dataManagement.repo.UserRepo
+import com.example.githubrepotest2.fragments.homeFragment.HomeAdapter.MealViewHolder
 import com.google.gson.Gson
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -42,42 +44,47 @@ class HomeViewModel(
         }
     }
 
-    fun getFavorites(email: String) {
+    fun getFavorites(email: String?) {
         viewModelScope.launch(Dispatchers.IO) {
             val favoritesList = favRepo.getFavourites(email)
             _favorites.postValue(favoritesList)
+
         }
     }
 
     fun toggleFavorite(meal: Meal, email: String) {
-        Log.i("HomeViewModel", "toggleFavorite: called for ${meal.idMeal}")
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                // Get the complete meal details from API
-                val mealResponse = mealRepo.lookupMealById(meal.idMeal)
-                val completeMeal = mealResponse.meals?.firstOrNull() ?: meal
+                // Get current state from database
+                val isCurrentlyFavorite = favRepo.isFavorite(meal.idMeal, email)
 
-                // Create updated meal with toggled favorite status
-                val updatedMeal = completeMeal.copy(isFavorite = !completeMeal.isFavorite)
-
-                if (completeMeal.isFavorite) {
-                    favRepo.deleteFavourite(updatedMeal, email)
+                if (isCurrentlyFavorite) {
+                    favRepo.deleteFavourite(meal, email)
                 } else {
-                    favRepo.upsertFavourite(updatedMeal, email, mealRepo)
+                    // Get complete meal details only if needed
+                    val mealResponse = mealRepo.lookupMealById(meal.idMeal)
+                    val completeMeal = mealResponse.meals?.firstOrNull() ?: meal
+                    favRepo.upsertFavourite(completeMeal, email, mealRepo)
                 }
 
-                // Update the UI list
+                // Update the random meal list with new favorite status
                 _randomMealList.value?.let { currentList ->
                     val updatedList = currentList.map {
-                        if (it.idMeal == meal.idMeal) updatedMeal else it
+                        if (it.idMeal == meal.idMeal) {
+                            it.copy(isFavorite = !isCurrentlyFavorite)
+                        } else {
+                            it
+                        }
                     }
                     _randomMealList.postValue(updatedList)
                 }
 
+                // Also update favorites list if needed
                 getFavorites(email)
             } catch (e: Exception) {
                 Log.e("HomeViewModel", "Error toggling favorite", e)
             }
         }
     }
+
 }

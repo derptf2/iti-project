@@ -32,8 +32,8 @@ class FavouriteRepo(private val favouriteDao: FavouriteDao, private val mealDao:
         }
     }
 
-    suspend fun isFavorite(email: String): Boolean {
-        return favouriteDao.getFavourites(email) != null
+    suspend fun isFavorite(mealId: String, email: String): Boolean {
+        return favouriteDao.getFavorite(email, mealId) != null
     }
     suspend fun deleteFavourite(meal: Meal, email: String) {
         Log.i(TAG, "deleteFavourite:called ")

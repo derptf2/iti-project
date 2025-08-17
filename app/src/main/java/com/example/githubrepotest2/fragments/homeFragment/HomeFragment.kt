@@ -74,7 +74,21 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 homeAdapter.updateData(it)
             }
         }
+
+        //to observe favorite changes
+        viewModel.favorites.observe(viewLifecycleOwner) { favorites ->
+            favorites?.let {
+                // Update the adapter if needed
+                viewModel.randomMealList.value?.let { currentMeals ->
+                    val updatedMeals = currentMeals.map { meal ->
+                        meal.copy(isFavorite = favorites.any { it.idMeal == meal.idMeal })
+                    }
+                    homeAdapter.updateData(updatedMeals)
+                }
+            }
+        }
     }
+
 
     private fun getCurrentUserEmail(): String? {
         return requireContext().getSharedPreferences("user", Context.MODE_PRIVATE)
@@ -84,5 +98,12 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+    override fun onResume() {
+        super.onResume()
+        // Refresh favorites when fragment becomes visible
+        getCurrentUserEmail()?.let { email ->
+            viewModel.getFavorites(email)
+        }
     }
 }

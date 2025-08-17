@@ -58,7 +58,6 @@ class HomeAdapter(
 
     private fun updateFavoriteIcon(holder: MealViewHolder, meal: Meal) {
         val iconRes = if (meal.isFavorite) {
-
             R.drawable.ic_favorite_filled
         } else {
             R.drawable.ic_favorite
