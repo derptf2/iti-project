@@ -26,9 +26,6 @@
         <action
             android:id="@+id/action_loginFragment_to_registerFragment"
             app:destination="@id/registerFragment" />
-        <action
-            android:id="@+id/action_loginFragment_to_homeFragment2"
-            app:destination="@id/homeFragment2" />
     </fragment>
 
 
@@ -43,10 +40,5 @@
             app:popUpTo="@id/loginFragment"
             app:popUpToInclusive="false" />
     </fragment>
-    <fragment
-        android:id="@+id/homeFragment2"
-        android:name="com.example.githubrepotest2.Fragments.homeFragment.HomeFragment"
-        android:label="HomeFragment"
-        tools:layout="@layout/fragment_home"/>
 
 </navigation>
