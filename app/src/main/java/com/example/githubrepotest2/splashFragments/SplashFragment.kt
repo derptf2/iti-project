@@ -30,6 +30,7 @@ class SplashFragment : Fragment() {
         lottieView.playAnimation()
 
 
+
         lottieView.addAnimatorListener(object : AnimatorListenerAdapter() {
             override fun onAnimationEnd(animation: Animator) {
                 if (isAdded) {

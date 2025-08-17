@@ -21,6 +21,7 @@ class AuthActivity : AppCompatActivity() {
   private val favouriteRepo by lazy { FavouriteRepo(favouriteDao,mealDao) }
 
 
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
