@@ -54,7 +54,7 @@ class FavouritesFragment : Fragment(R.layout.fragment_favourites) {
                 )
             }
         )
-        binding.rvFavorites.apply {
+        binding.rvfavorite.apply {
             adapter = favouritesAdapter
             layoutManager = LinearLayoutManager(requireContext())
             setHasFixedSize(true)
@@ -67,10 +67,10 @@ class FavouritesFragment : Fragment(R.layout.fragment_favourites) {
                 // Show empty state if no favorites
                 if (it.isEmpty()) {
                     binding.emptyStateLayout.visibility = View.VISIBLE
-                    binding.rvFavorites.visibility = View.GONE
+                    binding.rvfavorite.visibility = View.GONE
                 } else {
                     binding.emptyStateLayout.visibility = View.GONE
-                    binding.rvFavorites.visibility = View.VISIBLE
+                    binding.rvfavorite.visibility = View.VISIBLE
                 }
             }
         }
