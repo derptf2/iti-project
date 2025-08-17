@@ -50,7 +50,7 @@ class FavouritesFragment : Fragment(R.layout.fragment_favourites) {
             },
             onItemClick = { meal ->
                 findNavController().navigate(
-                    HomeFragmentDirections.actionHomeFragmentToDetailsFragment(meal.idMeal)
+                    FavouritesFragmentDirections.actionFavoritesFragmentToDetailsFragment(meal.idMeal)
                 )
             }
         )

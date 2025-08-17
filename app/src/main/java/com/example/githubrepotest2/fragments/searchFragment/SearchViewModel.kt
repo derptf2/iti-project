@@ -1,4 +1,4 @@
-package com.example.githubrepotest2.Fragments.searchFragment
+package com.example.githubrepotest2.fragments.searchFragment
 
 import android.util.Log
 import androidx.lifecycle.LiveData
@@ -9,7 +9,6 @@ import com.example.githubrepotest2.dataManagement.model.Meal
 import com.example.githubrepotest2.dataManagement.data.listItems.CategoryItem
 import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import com.example.githubrepotest2.dataManagement.repo.MealRepository
-import com.example.githubrepotest2.dataManagement.repo.UserRepo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -82,7 +81,7 @@ class SearchViewModel(
     fun insertFavourite(meal: Meal, email: String) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                favRepo.upsertFavourite(meal, email)
+                favRepo.upsertFavourite(meal, email,mealRepo)
                 getFavorites(email)
             } catch (e: Exception) {
                 Log.e("SearchVM", "Insert failed", e)

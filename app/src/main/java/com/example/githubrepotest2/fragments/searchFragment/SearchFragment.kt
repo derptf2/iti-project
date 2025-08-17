@@ -1,4 +1,4 @@
-package com.example.githubrepotest2.Fragments.searchFragment
+package com.example.githubrepotest2.fragments.searchFragment
 
 import android.content.Context
 import android.os.Bundle
@@ -23,8 +23,6 @@ import com.example.githubrepotest2.dataManagement.model.Meal
 import com.example.githubrepotest2.recipeDetails.RecipeAdapter
 import kotlinx.coroutines.launch
 import androidx.recyclerview.widget.RecyclerView
-import com.example.githubrepotest2.Fragments.searchFragment.SearchViewModel
-import com.example.githubrepotest2.Fragments.searchFragment.SearchViewModelFactory
 import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import com.example.githubrepotest2.dataManagement.repo.MealRepository
 import kotlinx.coroutines.Dispatchers

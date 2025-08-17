@@ -17,8 +17,8 @@ class FavouritesAdapter(
 ) : RecyclerView.Adapter<FavouritesAdapter.MealViewHolder>() {
 
     inner class MealViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val recipeImage: ImageView = itemView.findViewById(R.id.imageRecipe)
-        val recipeName: TextView = itemView.findViewById(R.id.tvRecipeName)
+        val recipeImage: ImageView = itemView.findViewById(R.id.ivMealThumb)
+        val recipeName: TextView = itemView.findViewById(R.id.tvMealName)
         val recipeDescription: TextView = itemView.findViewById(R.id.tvRecipeDescription)
         val favoriteIcon: ImageView = itemView.findViewById(R.id.imgFavorite)
     }
