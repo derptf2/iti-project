@@ -1,4 +1,4 @@
-    package com.example.githubrepotest2.Fragments.homeFragment
+    package com.example.githubrepotest2.fragments.homeFragment
 
     import com.example.githubrepotest2.dataManagement.model.Meal
 

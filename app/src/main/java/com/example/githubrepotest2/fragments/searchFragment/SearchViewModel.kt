@@ -1,4 +1,4 @@
-package com.example.githubrepotest2.Fragments.searchFragment
+package com.example.githubrepotest2.fragments.searchFragment
 
 import android.util.Log
 import androidx.lifecycle.LiveData
@@ -9,7 +9,6 @@ import com.example.githubrepotest2.dataManagement.model.Meal
 import com.example.githubrepotest2.dataManagement.data.listItems.CategoryItem
 import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import com.example.githubrepotest2.dataManagement.repo.MealRepository
-import com.example.githubrepotest2.dataManagement.repo.UserRepo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -36,7 +35,7 @@ class SearchViewModel(
             _isLoading.postValue(true) // Set loading to true before starting the request
             try {
                 val response = mealRepo.listCategories()
-                    val categories = response?.meals?: emptyList()
+                    val categories = response.meals?: emptyList()
                     Log.d("SearchViewModel", "Categories: $categories")
                     _categoryList.postValue(categories)
                     _errorMessage.postValue(null) // Clear any previous errors
@@ -54,7 +53,7 @@ class SearchViewModel(
             _isLoading.postValue(true) // Set loading to true before starting the request
             try {
                 val response = mealRepo.searchMealByName(mealName)
-                    val meals = response?.meals ?: emptyList()
+                    val meals = response.meals ?: emptyList()
                     Log.d("SearchViewModel", "Search results: $meals")
                     _SearchList.postValue(meals)
                     _errorMessage.postValue(null) // Clear any previous errors
@@ -82,7 +81,7 @@ class SearchViewModel(
     fun insertFavourite(meal: Meal, email: String) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                favRepo.upsertFavourite(meal, email)
+                favRepo.upsertFavourite(meal, email,mealRepo)
                 getFavorites(email) // Refresh favorites list after insertion
             } catch (e: Exception) {
                 Log.e("HomeViewModel", "Insert favourite failed", e)

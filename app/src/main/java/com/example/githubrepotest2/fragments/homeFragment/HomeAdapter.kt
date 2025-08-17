@@ -1,5 +1,5 @@
-package com.example.githubrepotest2.Fragments.favouritesFragment
-
+package com.example.githubrepotest2.fragments.homeFragment
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,11 +10,11 @@ import com.bumptech.glide.Glide
 import com.example.githubrepotest2.R
 import com.example.githubrepotest2.dataManagement.model.Meal
 
-class FavouritesAdapter(
+class HomeAdapter(
     private var meals: List<Meal>,
     private val onFavoriteClick: (Meal) -> Unit,
     private val onItemClick: (Meal) -> Unit
-) : RecyclerView.Adapter<FavouritesAdapter.MealViewHolder>() {
+) : RecyclerView.Adapter<HomeAdapter.MealViewHolder>() {
 
     inner class MealViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val recipeImage: ImageView = itemView.findViewById(R.id.imageRecipe)
@@ -49,8 +49,7 @@ class FavouritesAdapter(
 
 
         holder.favoriteIcon.setOnClickListener {
-            meal.isFavorite = !meal.isFavorite  // Toggle state
-            updateFavoriteIcon(holder, meal)
+            Log.i("HomeViewModel", "favourite icon clicked ")
             onFavoriteClick(meal)
         }
 
@@ -61,6 +60,7 @@ class FavouritesAdapter(
 
     private fun updateFavoriteIcon(holder: MealViewHolder, meal: Meal) {
         val iconRes = if (meal.isFavorite) {
+
             R.drawable.ic_favorite_filled
         } else {
             R.drawable.ic_favorite

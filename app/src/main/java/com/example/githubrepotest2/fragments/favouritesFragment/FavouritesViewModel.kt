@@ -1,20 +1,15 @@
-package com.example.githubrepotest2.Fragments.favouritesFragment
+package com.example.githubrepotest2.fragments.favouritesFragment
 
-import android.content.SharedPreferences
 import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.githubrepotest2.dataManagement.model.Meal
-import com.example.githubrepotest2.dataManagement.model.FavouriteEntity
 import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import com.example.githubrepotest2.dataManagement.repo.MealRepository
-import com.example.githubrepotest2.dataManagement.repo.UserRepo
-import com.google.gson.Gson
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlin.random.Random
 
 class FavouritesViewModel(
     private val mealRepo: MealRepository,
@@ -34,18 +29,22 @@ class FavouritesViewModel(
         }
     }
 
-    fun toggleFavorite(meal: Meal, email: String) { // Changed parameter to Meal
+    fun toggleFavorite(meal: Meal, email: String) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                val existingMeal = mealRepo.lookupMealById(meal.idMeal)
-                val dbMeal = existingMeal?.copy(isFavorite = !meal.isFavorite) ?: meal.copy(isFavorite = !meal.isFavorite)
+                // Get current state from database
+                val isCurrentlyFavorite = favRepo.isFavorite(email)
 
-                if (meal.isFavorite) {
-                    favRepo.deleteFavourite(dbMeal, email)
+                if (isCurrentlyFavorite) {
+                    favRepo.deleteFavourite(meal, email)
                 } else {
-                    favRepo.upsertFavourite(dbMeal, email)
+                    // Get complete meal details only if needed
+                    val mealResponse = mealRepo.lookupMealById(meal.idMeal)
+                    val completeMeal = mealResponse.meals?.firstOrNull() ?: meal
+                    favRepo.upsertFavourite(completeMeal, email, mealRepo)
                 }
 
+                // Refresh the list from database
                 getFavorites(email)
             } catch (e: Exception) {
                 Log.e("FavouritesViewModel", "Error toggling favorite", e)

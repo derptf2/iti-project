@@ -1,8 +1,7 @@
-package com.example.githubrepotest2.Fragments.searchFragment
+package com.example.githubrepotest2.fragments.searchFragment
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.example.githubrepotest2.Fragments.favouritesFragment.FavouritesViewModel
 import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import com.example.githubrepotest2.dataManagement.repo.MealRepository
 

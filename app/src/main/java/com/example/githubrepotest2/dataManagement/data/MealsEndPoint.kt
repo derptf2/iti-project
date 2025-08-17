@@ -19,7 +19,7 @@ interface MealsEndPoint {
 
     // Lookups
     @GET("api/json/v1/1/lookup.php")
-    suspend fun lookupMealById(@Query("i") id: String): Meal
+    suspend fun lookupMealById(@Query("i") id: String): MealResponse
 
     @GET("api/json/v1/1/random.php")
     suspend fun getRandomMeal(): MealResponse

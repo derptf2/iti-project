@@ -1,4 +1,4 @@
-package com.example.githubrepotest2.Fragments.favouritesFragment
+package com.example.githubrepotest2.fragments.favouritesFragment
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
