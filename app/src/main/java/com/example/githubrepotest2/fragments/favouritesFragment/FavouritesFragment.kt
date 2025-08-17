@@ -66,10 +66,10 @@ class FavouritesFragment : Fragment(R.layout.fragment_favourites) {
                 favouritesAdapter.updateData(it)
                 // Show empty state if no favorites
                 if (it.isEmpty()) {
-                    binding.tvEmpty.visibility = View.VISIBLE
+                    binding.emptyStateLayout.visibility = View.VISIBLE
                     binding.rvFavorites.visibility = View.GONE
                 } else {
-                    binding.tvEmpty.visibility = View.GONE
+                    binding.emptyStateLayout.visibility = View.GONE
                     binding.rvFavorites.visibility = View.VISIBLE
                 }
             }
