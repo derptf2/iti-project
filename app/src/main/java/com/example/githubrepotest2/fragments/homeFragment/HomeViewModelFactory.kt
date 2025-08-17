@@ -1,14 +1,16 @@
-package com.example.githubrepotest2.Fragments.homeFragment
+package com.example.githubrepotest2.fragments.homeFragment
+
 
 import android.content.SharedPreferences
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.example.githubrepotest2.Fragments.favouritesFragment.FavouritesViewModel
+
 import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import com.example.githubrepotest2.dataManagement.repo.MealRepository
 import com.example.githubrepotest2.dataManagement.repo.UserRepo
 
-class HomeViewModelFactory (private val mealRepo: MealRepository,
+class HomeViewModelFactory (
+                             private val mealRepo: MealRepository,
                             private val favRepo: FavouriteRepo,
                             private val userRepo: UserRepo,
                             private val sharedPreferences: SharedPreferences) : ViewModelProvider.Factory {

@@ -1,4 +1,4 @@
-package com.example.githubrepotest2.Fragments.homeFragment
+package com.example.githubrepotest2.fragments.homeFragment
 
 import android.content.Context
 import android.os.Bundle
@@ -20,14 +20,15 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     private val binding get() = _binding!!
 
     private val viewModel: HomeViewModel by viewModels {
+
         HomeViewModelFactory(
             mealRepo = MealRepository(Api),
             favRepo = FavouriteRepo(
-                AppDatabase.getDatabase(requireContext()).favoriteDao(),
-                AppDatabase.getDatabase(requireContext()).mealDao()
+                AppDatabase.getDatabase(this.requireContext()).favoriteDao(),
+                AppDatabase.getDatabase(this.requireContext()).mealDao()
             ),
-            userRepo = UserRepo(AppDatabase.getDatabase(requireContext()).userDao()),
-            sharedPreferences = requireContext().getSharedPreferences("user", Context.MODE_PRIVATE)
+            userRepo = UserRepo(AppDatabase.getDatabase(this.requireContext()).userDao()),
+            sharedPreferences = this.requireContext().getSharedPreferences("user", Context.MODE_PRIVATE),
         )
     }
 
@@ -77,7 +78,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
     private fun getCurrentUserEmail(): String? {
         return requireContext().getSharedPreferences("user", Context.MODE_PRIVATE)
-            .getString("user_email", null)
+            .getString("user_email", "noEmailFound")
     }
 
     override fun onDestroyView() {

@@ -1,4 +1,4 @@
-package com.example.githubrepotest2.Fragments.recipe_detailsFragment
+package com.example.githubrepotest2.fragments.recipe_detailsFragment
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -6,7 +6,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import com.bumptech.glide.Glide
 import com.example.githubrepotest2.dataManagement.AppDatabase
 import com.example.githubrepotest2.dataManagement.data.Api
 import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo

@@ -1,5 +1,6 @@
 package com.example.githubrepotest2.dataManagement.repo
 
+import android.util.Log
 import com.example.githubrepotest2.dataManagement.data.Api
 import com.example.githubrepotest2.dataManagement.model.Meal
 import com.example.githubrepotest2.dataManagement.data.MealResponse
@@ -9,7 +10,6 @@ import com.example.githubrepotest2.dataManagement.data.listItems.ListResponse
 import com.example.githubrepotest2.dataManagement.data.listItems.AreaItem
 import com.example.githubrepotest2.dataManagement.data.listItems.CategoryItem
 import com.example.githubrepotest2.dataManagement.data.listItems.IngredientItem
-import retrofit2.Response
 
 class MealRepository(private val apiService: Api): MealsEndPoint {
 
@@ -23,8 +23,8 @@ class MealRepository(private val apiService: Api): MealsEndPoint {
     }
 
     // Lookups
-    override suspend fun lookupMealById(id: String): Meal {
-        return  apiService.mealEndpoint.lookupMealById(id)
+    override suspend fun lookupMealById(id: String): MealResponse {
+        return apiService.mealEndpoint.lookupMealById(id)
     }
 
     override suspend fun getRandomMeal(): MealResponse {
@@ -36,7 +36,15 @@ class MealRepository(private val apiService: Api): MealsEndPoint {
         return apiService.mealEndpoint.getAllCategories()
     }
 
-
+    suspend fun getMealById(id: String): Meal? {
+        return try {
+            val response = lookupMealById(id)
+            response.meals?.firstOrNull()
+        } catch (e: Exception) {
+            Log.e("MealRepository", "Error getting meal by ID", e)
+            null
+        }
+    }
     // Lists
     override suspend fun listCategories(categoryName: String): ListResponse<CategoryItem> {
         return apiService.mealEndpoint.listCategories(categoryName)
