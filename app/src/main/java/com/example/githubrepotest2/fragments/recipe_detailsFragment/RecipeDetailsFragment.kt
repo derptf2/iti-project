@@ -40,7 +40,7 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
         mealInstructionsView.text = args.mealInstructions
 
         // إعداد الفيديو
-        args.mealVideo.takeIf { it.isNotEmpty() }?.let { url ->
+        args.mealVideo.takeIf { it?.isNotEmpty() == true }?.let { url ->
             val embedUrl = url.replace("watch?v=", "embed/")
             webView.webViewClient = WebViewClient()
             val webSettings: WebSettings = webView.settings
@@ -77,8 +77,7 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
         updateFavoriteIcon()
 
         favButton.setOnClickListener {
-            isFavorite = !isFavorite
-            updateFavoriteIcon()
+
         }
 
         // Show more / Show less للـ instructions

@@ -24,14 +24,22 @@
 
     <fragment
         android:id="@+id/searchFragment"
-        android:name="com.example.githubrepotest2.Fragments.searchFragment.SearchFragment"
+        android:name="com.example.githubrepotest2.fragments.searchFragment.SearchFragment"
         android:label="fragment_search"
-        tools:layout="@layout/fragment_search" />
+        tools:layout="@layout/fragment_search" >
+        <action
+            android:id="@+id/action_searchFragment_to_detailsFragment"
+            app:destination="@id/detailsFragment" />
+    </fragment>
     <fragment
         android:id="@+id/favoritesFragment"
-        android:name="com.example.githubrepotest2.Fragments.favouritesFragment.FavouritesFragment"
+        android:name="com.example.githubrepotest2.fragments.favouritesFragment.FavouritesFragment"
         android:label="fragment_favourites"
-        tools:layout="@layout/fragment_favourites" />
+        tools:layout="@layout/fragment_favourites" >
+        <action
+            android:id="@+id/action_favoritesFragment_to_detailsFragment"
+            app:destination="@id/detailsFragment" />
+    </fragment>
     <fragment
         android:id="@+id/detailsFragment"
         android:name="com.example.githubrepotest2.Fragments.detailsFragment.DetailsFragment"
@@ -39,28 +47,36 @@
         tools:layout="@layout/fragment_details">
         <argument
             android:name="mealId"
-            app:argType="string" />
+            app:argType="string"
+            app:nullable="true" />
         <argument
             android:name="mealName"
-            app:argType="string" />
+            app:argType="string"
+            app:nullable="true" />
         <argument
             android:name="mealThumb"
-            app:argType="string" />
+            app:argType="string"
+            app:nullable="true" />
         <argument
             android:name="mealInstructions"
-            app:argType="string" />
+            app:argType="string"
+            app:nullable="true" />
         <argument
             android:name="mealCategory"
-            app:argType="string" />
+            app:argType="string"
+            app:nullable="true" />
         <argument
             android:name="mealArea"
-            app:argType="string" />
+            app:argType="string"
+            app:nullable="true" />
         <argument
             android:name="mealTag"
-            app:argType="string" />
+            app:argType="string"
+            app:nullable="true" />
         <argument
             android:name="mealVideo"
-            app:argType="string" />
+            app:argType="string"
+            app:nullable="true" />
         <argument
             android:name="mealFavorite"
             app:argType="boolean" />
@@ -68,7 +84,7 @@
 
     <fragment
         android:id="@+id/aboutFragment"
-        android:name="com.example.githubrepotest2.Fragments.aboutFragment.aboutFragment"
+        android:name="com.example.githubrepotest2.fragments.aboutFragment.aboutFragment"
         android:label="fragment_about"
         tools:layout="@layout/fragment_about" />
 </navigation>

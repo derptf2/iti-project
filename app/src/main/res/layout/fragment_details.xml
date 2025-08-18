@@ -137,7 +137,6 @@
         android:layout_margin="12dp"
         android:background="@android:color/transparent"
         android:contentDescription="@string/favorite"
-        android:src="@drawable/ic_favorite"
-        app:tint="#FFFFFF" />
+        android:src="@drawable/ic_favorite" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

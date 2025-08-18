@@ -14,6 +14,10 @@ import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import com.example.githubrepotest2.dataManagement.repo.MealRepository
 import com.example.githubrepotest2.dataManagement.repo.UserRepo
 import com.example.githubrepotest2.databinding.FragmentHomeBinding
+import com.example.githubrepotest2.fragments.homeFragment.HomeAdapter
+import com.example.githubrepotest2.fragments.homeFragment.HomeViewModel
+import com.example.githubrepotest2.fragments.homeFragment.HomeViewModelFactory
+import kotlinx.coroutines.currentCoroutineContext
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
 
@@ -85,6 +89,18 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 homeAdapter.updateData(it)
             }
         }
+        //to observe favorite changes
+        viewModel.favorites.observe(viewLifecycleOwner) { favorites ->
+            favorites?.let {
+                // Update the adapter if needed
+                viewModel.randomMealList.value?.let { currentMeals ->
+                    val updatedMeals = currentMeals.map { meal ->
+                        meal.copy(isFavorite = favorites.any { it.idMeal == meal.idMeal })
+                    }
+                    homeAdapter.updateData(updatedMeals)
+                }
+            }
+        }
     }
 
     private fun getCurrentUserEmail(): String? {
@@ -95,5 +111,10 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.getFavorites(getCurrentUserEmail())
     }
 }

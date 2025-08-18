@@ -8,7 +8,8 @@ import android.view.View
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.githubrepotest2.fragments.homeFragment.HomeFragmentDirections
+
+
 import com.example.githubrepotest2.R
 import com.example.githubrepotest2.dataManagement.AppDatabase
 import com.example.githubrepotest2.dataManagement.data.Api
@@ -50,7 +51,7 @@ class FavouritesFragment : Fragment(R.layout.fragment_favourites) {
             },
             onItemClick = { meal ->
                 findNavController().navigate(
-                    FavouritesFragmentDirections.actionFavoritesFragmentToDetailsFragment(meal.idMeal)
+                    FavouritesFragmentDirections.actionFavoritesFragmentToDetailsFragment(meal.idMeal, meal.mealName, meal.thumbnail, meal.instructions, meal.category, meal.area, meal.tags, meal.youtube, meal.isFavorite)
                 )
             }
         )
