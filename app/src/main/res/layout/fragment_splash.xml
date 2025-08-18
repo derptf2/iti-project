@@ -17,12 +17,12 @@
 
     <ImageView
         android:id="@+id/topImage"
-        android:layout_width="342dp"
-        android:layout_height="179dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_above="@id/lottieAnimationView"
         android:layout_centerHorizontal="true"
-        android:layout_marginBottom="-82dp"
         android:background="#FF5722"
+        android:layout_marginTop="20dp"
         android:src="@drawable/cooksy" />
 
 </RelativeLayout>
