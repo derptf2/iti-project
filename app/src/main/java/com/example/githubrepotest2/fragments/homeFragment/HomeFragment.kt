@@ -1,4 +1,4 @@
-package com.example.githubrepotest2.Fragments.homeFragment
+package com.example.githubrepotest2.fragments.homeFragment
 
 import android.content.Context
 import android.os.Bundle
@@ -14,10 +14,7 @@ import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import com.example.githubrepotest2.dataManagement.repo.MealRepository
 import com.example.githubrepotest2.dataManagement.repo.UserRepo
 import com.example.githubrepotest2.databinding.FragmentHomeBinding
-import com.example.githubrepotest2.fragments.homeFragment.HomeAdapter
-import com.example.githubrepotest2.fragments.homeFragment.HomeViewModel
-import com.example.githubrepotest2.fragments.homeFragment.HomeViewModelFactory
-import kotlinx.coroutines.currentCoroutineContext
+
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
 
@@ -59,19 +56,19 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 }
             },
             onItemClick = { meal ->
-                val action = HomeFragmentDirections
-                    .actionHomeFragmentToDetailsFragment(
-                        mealId = meal.idMeal,
-                        mealName = meal.mealName ?: "",
-                        mealThumb = meal.thumbnail ?: "",
-                        mealInstructions = meal.instructions ?: "",
-                        mealCategory = meal.category ?: "",
-                        mealArea = meal.area ?: "",
-                        mealTag = meal.tags ?: "",
-                        mealVideo = meal.youtube ?: "",
-                        mealFavorite = meal.isFavorite
-                    )
-                findNavController().navigate(action)
+                // Use SafeArgs directions
+                val direction = HomeFragmentDirections.actionHomeFragmentToDetailsFragment(
+                    mealId = meal.idMeal,
+                    mealName = meal.mealName ?: "",
+                    mealThumb = meal.thumbnail ?: "",
+                    mealInstructions = meal.instructions ?: "",
+                    mealCategory = meal.category ?: "",
+                    mealArea = meal.area ?: "",
+                    mealTag = meal.tags ?: "",
+                    mealVideo = meal.youtube ?: "",
+                    mealFavorite = meal.isFavorite
+                )
+                findNavController().navigate(direction)
             }
 
         )

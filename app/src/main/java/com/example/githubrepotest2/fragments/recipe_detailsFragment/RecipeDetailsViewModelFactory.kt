@@ -2,7 +2,6 @@ package com.example.githubrepotest2.fragments.recipe_detailsFragment
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.example.githubrepotest2.Fragments.recipe_detailsFragment.RecipeDetailsViewModel
 import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import com.example.githubrepotest2.dataManagement.repo.MealRepository
 

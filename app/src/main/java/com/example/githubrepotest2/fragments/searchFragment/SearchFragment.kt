@@ -66,13 +66,21 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
         rvSearch = view.findViewById(R.id.rvSearch)
         llNoResults = view.findViewById(R.id.llNoResults)
 
-        // Set up RecyclerView with RecipeAdapter
+        // Set up RecyclerView with RecipeAdapter using SafeArgs
         adapter = RecipeAdapter(mealList, { meal ->
-            findNavController().navigate(
-                R.id.action_searchFragment_to_detailsFragment,
-                bundleOf("mealId" to meal.idMeal)
+            // Navigate using SafeArgs
+            val direction = SearchFragmentDirections.actionSearchFragmentToDetailsFragment(
+                mealId = meal.idMeal,
+                mealName = meal.mealName,
+                mealThumb = meal.thumbnail,
+                mealInstructions = meal.instructions,
+                mealCategory = meal.category,
+                mealArea = meal.area,
+                mealTag = meal.tags,
+                mealVideo = meal.youtube,
+                mealFavorite = meal.isFavorite
             )
-            // Handle item click
+            findNavController().navigate(direction)
         }, { meal ->
             lifecycleScope.launch {
                 try {
@@ -188,7 +196,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
                     16.dpToPx(context),
                     8.dpToPx(context)
                 )
-// Restore selected state if this was the previously selected category
+                // Restore selected state if this was the previously selected category
                 if (item == selectedCategory) {
                     setBackgroundResource(R.drawable.category_button_selected)
                     selectedButton = this

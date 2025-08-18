@@ -1,4 +1,4 @@
-package com.example.githubrepotest2.Fragments.recipe_detailsFragment
+package com.example.githubrepotest2.fragments.recipe_detailsFragment
 
 import android.util.Log
 import androidx.lifecycle.LiveData

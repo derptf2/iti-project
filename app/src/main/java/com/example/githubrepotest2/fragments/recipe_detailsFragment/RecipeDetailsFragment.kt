@@ -1,4 +1,4 @@
-package com.example.githubrepotest2.Fragments.detailsFragment
+package com.example.githubrepotest2.fragments.recipe_detailsFragment
 
 import android.os.Bundle
 import android.view.View
@@ -14,8 +14,7 @@ import androidx.navigation.fragment.navArgs
 import com.bumptech.glide.Glide
 import com.example.githubrepotest2.R
 
-class DetailsFragment : Fragment(R.layout.fragment_details) {
-
+class RecipeDetailsFragment : Fragment(R.layout.fragment_details) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -28,16 +27,17 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
         val webView: WebView = view.findViewById(R.id.webViewDetails)
         val backButton: ImageButton = view.findViewById(R.id.btnBack)
         val favButton: ImageButton = view.findViewById(R.id.btnFavorite)
-
-        val args: DetailsFragmentArgs by navArgs()
-
+        val args: RecipeDetailsFragmentArgs by navArgs()
         var isFavorite = args.mealFavorite
+
 
         // عرض البيانات
         mealTitleView.text = args.mealName
         mealCategoryView.text = "Category: ${args.mealCategory}"
         mealAreaView.text = "Area: ${args.mealArea}"
         mealInstructionsView.text = args.mealInstructions
+        val mealId = args.mealId
+        val mealName = args.mealName
 
         // إعداد الفيديو
         args.mealVideo.takeIf { it?.isNotEmpty() == true }?.let { url ->
