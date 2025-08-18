@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.findNavController
@@ -30,17 +31,22 @@ class RecipeActivity : AppCompatActivity() {
 
         bottomNavigationView.setupWithNavController(navController)
 
-        val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
-        setSupportActionBar(toolbar)
 
+        val toolbarTitle = findViewById<TextView>(R.id.tvToolbarTitle)
+
+
+        // Update title based on destination
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
-                R.id.homeFragment -> title = "Welcome"
-                R.id.favoritesFragment -> title = "Your Favorites"
-                R.id.searchFragment -> title = "Search here"
-                R.id.aboutFragment -> title = "About App & Creators"
+                R.id.homeFragment -> toolbarTitle.text = "Main Dishes"
+                R.id.searchFragment -> toolbarTitle.text = "Search Recipes"
+                R.id.favoritesFragment -> toolbarTitle.text = "Favorites"
+                R.id.aboutFragment -> toolbarTitle.text = "About Creators"
+                // Add more cases for other fragments as needed
+                else -> toolbarTitle.text = "Recipe Explorer" // Default title
             }
         }
+
 
 
         /* val binding = ActivityRecipeBinding.inflate(layoutInflater)

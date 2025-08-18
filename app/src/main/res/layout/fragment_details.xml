@@ -27,11 +27,11 @@
                 android:id="@+id/recipeTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:paddingTop="8dp"
                 android:textSize="30sp"
-                android:layout_gravity="center"
-                tools:text="Title"
                 android:textStyle="bold"
-                android:paddingTop="8dp"/>
+                tools:text="Title" />
 
             <TextView
                 android:id="@+id/tvMealCategory"

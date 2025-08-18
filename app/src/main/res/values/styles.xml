@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base application theme -->
+    <style name="AppTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- Customize your theme here -->
+    </style>
+
+    <!-- Custom style for Toolbar title to match "Main Dishes" text -->
+    <style name="ToolbarTitleAppearance" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:fontFamily">cursive</item> <!-- Matches the cursive style -->
+        <item name="android:textStyle">bold</item>    <!-- Matches bold style -->
+        <item name="android:textSize">25sp</item>     <!-- Matches 32sp size -->
+        <item name="android:textColor">@color/white</item> <!-- Matches white text on orange background -->
+    </style>
+</resources>
