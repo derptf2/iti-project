@@ -1,6 +1,7 @@
 package com.example.githubrepotest2.auth.registerfragment
 
 import android.os.Bundle
+import android.util.Patterns
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -45,20 +46,29 @@ class RegisterFragment : Fragment() {
             val email = emailEditText.text.toString().trim()
             val password = passwordEditText.text.toString().trim()
 
-            if (email.isNotEmpty() && password.isNotEmpty()) {
-                userDao.getUser(email).observe(viewLifecycleOwner, Observer { existingUser ->
-                    if (existingUser == null) {
-                        lifecycleScope.launch {
-                            userDao.upsertUser(UserEntity(email, password))
+            when {
+                email.isEmpty() || password.isEmpty() -> {
+                    Toast.makeText(requireContext(), "Please fill all fields", Toast.LENGTH_SHORT).show()
+                }
+                !Patterns.EMAIL_ADDRESS.matcher(email).matches() -> {
+                    Toast.makeText(requireContext(), "Please enter a valid email", Toast.LENGTH_SHORT).show()
+                }
+                password.length < 6 -> {
+                    Toast.makeText(requireContext(), "Password must be at least 6 characters", Toast.LENGTH_SHORT).show()
+                }
+                else -> {
+                    userDao.getUser(email).observe(viewLifecycleOwner, Observer { existingUser ->
+                        if (existingUser == null) {
+                            lifecycleScope.launch {
+                                userDao.upsertUser(UserEntity(email, password))
+                            }
+                            Toast.makeText(requireContext(), "Registered successfully!", Toast.LENGTH_SHORT).show()
+                            findNavController().navigate(R.id.action_registerFragment_to_loginFragment)
+                        } else {
+                            Toast.makeText(requireContext(), "Email already exists", Toast.LENGTH_SHORT).show()
                         }
-                        Toast.makeText(requireContext(), "Registered successfully!", Toast.LENGTH_SHORT).show()
-                        findNavController().navigate(R.id.action_registerFragment_to_loginFragment)
-                    } else {
-                        Toast.makeText(requireContext(), "Email already exists", Toast.LENGTH_SHORT).show()
-                    }
-                })
-            } else {
-                Toast.makeText(requireContext(), "Please fill all fields", Toast.LENGTH_SHORT).show()
+                    })
+                }
             }
         }
 

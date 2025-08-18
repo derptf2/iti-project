@@ -1,5 +1,6 @@
 package com.example.githubrepotest2
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -70,6 +71,13 @@ class RecipeActivity : AppCompatActivity() {
                 true
             }
             R.id.signout -> {
+                val sharedPref = getSharedPreferences("user", MODE_PRIVATE)
+                sharedPref.edit().clear().apply()
+
+                val intent = Intent(this, AuthActivity::class.java)
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                startActivity(intent)
+                finish()
                 true
             }
             else -> super.onOptionsItemSelected(item)
