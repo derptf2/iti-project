@@ -1,4 +1,4 @@
-package com.example.githubrepotest2.fragments.homeFragment
+package com.example.githubrepotest2.Fragments.homeFragment
 
 import android.content.Context
 import android.os.Bundle
@@ -16,23 +16,23 @@ import com.example.githubrepotest2.dataManagement.repo.UserRepo
 import com.example.githubrepotest2.databinding.FragmentHomeBinding
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
+
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
 
-    private val viewModel: HomeViewModel by viewModels {
+    private lateinit var homeAdapter: HomeAdapter
 
+    private val viewModel: HomeViewModel by viewModels {
         HomeViewModelFactory(
             mealRepo = MealRepository(Api),
             favRepo = FavouriteRepo(
-                AppDatabase.getDatabase(this.requireContext()).favoriteDao(),
-                AppDatabase.getDatabase(this.requireContext()).mealDao()
+                AppDatabase.getDatabase(requireContext()).favoriteDao(),
+                AppDatabase.getDatabase(requireContext()).mealDao()
             ),
-            userRepo = UserRepo(AppDatabase.getDatabase(this.requireContext()).userDao()),
-            sharedPreferences = this.requireContext().getSharedPreferences("user", Context.MODE_PRIVATE),
+            userRepo = UserRepo(AppDatabase.getDatabase(requireContext()).userDao()),
+            sharedPreferences = requireContext().getSharedPreferences("user", Context.MODE_PRIVATE)
         )
     }
-
-    private lateinit var homeAdapter: HomeAdapter
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -49,16 +49,27 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     private fun setupAdapter() {
         homeAdapter = HomeAdapter(
             meals = emptyList(),
-            onFavoriteClick = { meal ->  // meal is already a Meal object
+            onFavoriteClick = { meal ->
                 getCurrentUserEmail()?.let { email ->
                     viewModel.toggleFavorite(meal, email)
                 }
             },
             onItemClick = { meal ->
-                findNavController().navigate(
-                    HomeFragmentDirections.actionHomeFragmentToDetailsFragment(meal.idMeal)
-                )
+                val action = HomeFragmentDirections
+                    .actionHomeFragmentToDetailsFragment(
+                        mealId = meal.idMeal,
+                        mealName = meal.mealName ?: "",
+                        mealThumb = meal.thumbnail ?: "",
+                        mealInstructions = meal.instructions ?: "",
+                        mealCategory = meal.category ?: "",
+                        mealArea = meal.area ?: "",
+                        mealTag = meal.tags ?: "",
+                        mealVideo = meal.youtube ?: "",
+                        mealFavorite = meal.isFavorite
+                    )
+                findNavController().navigate(action)
             }
+
         )
 
         binding.rvHome.apply {
@@ -74,36 +85,15 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 homeAdapter.updateData(it)
             }
         }
-
-        //to observe favorite changes
-        viewModel.favorites.observe(viewLifecycleOwner) { favorites ->
-            favorites?.let {
-                // Update the adapter if needed
-                viewModel.randomMealList.value?.let { currentMeals ->
-                    val updatedMeals = currentMeals.map { meal ->
-                        meal.copy(isFavorite = favorites.any { it.idMeal == meal.idMeal })
-                    }
-                    homeAdapter.updateData(updatedMeals)
-                }
-            }
-        }
     }
-
 
     private fun getCurrentUserEmail(): String? {
         return requireContext().getSharedPreferences("user", Context.MODE_PRIVATE)
-            .getString("user_email", "noEmailFound")
+            .getString("user_email", null)
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
-    }
-    override fun onResume() {
-        super.onResume()
-        // Refresh favorites when fragment becomes visible
-        getCurrentUserEmail()?.let { email ->
-            viewModel.getFavorites(email)
-        }
     }
 }

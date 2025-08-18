@@ -1,4 +1,4 @@
-package com.example.githubrepotest2.fragments.recipe_detailsFragment
+package com.example.githubrepotest2.Fragments.recipe_detailsFragment
 
 import android.util.Log
 import androidx.lifecycle.LiveData
@@ -21,21 +21,21 @@ class RecipeDetailsViewModel (private val favRepo: FavouriteRepo,
     val meal: LiveData<Meal>
         get() = _meal
 
-    fun getMealById(id: String) {
-        viewModelScope.launch(Dispatchers.IO) {
-            try {
-                val response = mealRepo.lookupMealById(id)
-                val foundMeal = response.meals?.firstOrNull()
-                foundMeal?.let {
-                    _meal.postValue(it)
-                } ?: run {
-                    Log.e("RecipeDetailsVM", "No meal found for ID: $id")
-                }
-            } catch (e: Exception) {
-                Log.e("RecipeDetailsVM", "Error getting meal by ID", e)
-            }
+    fun getMealById(id: String){
+        viewModelScope.launch {
+            val list : Meal = mealRepo.lookupMealById(id)
+            _meal.postValue(list)
         }
     }
+
+
+    fun toggleFavorite(meal: Meal) {
+        viewModelScope.launch {
+            meal.isFavorite = !meal.isFavorite
+            favRepo.upsertFavourite(meal, "email" )
+        }
+    }
+
 
 
 
@@ -48,7 +48,7 @@ class RecipeDetailsViewModel (private val favRepo: FavouriteRepo,
     }
     fun insertFavourite(meal: Meal, email: String) {
         viewModelScope.launch {
-            favRepo.upsertFavourite(meal, email,mealRepo)
+            favRepo.upsertFavourite(meal, email)
             getUserFavourites(email) // refresh list
         }
     }

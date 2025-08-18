@@ -1,55 +1,98 @@
-package com.example.githubrepotest2.fragments.recipe_detailsFragment
+package com.example.githubrepotest2.Fragments.detailsFragment
 
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.ImageButton
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
-import com.example.githubrepotest2.dataManagement.AppDatabase
-import com.example.githubrepotest2.dataManagement.data.Api
-import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
-import com.example.githubrepotest2.dataManagement.repo.MealRepository
-import com.example.githubrepotest2.databinding.FragmentDetailsBinding
+import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
+import com.bumptech.glide.Glide
+import com.example.githubrepotest2.R
 
-
-class DetailsFragment : Fragment() {
-
-    private var _binding: FragmentDetailsBinding? = null
-    private val binding get() = _binding!!
-
-    // repository
-    private val mealRepo by lazy {
-        MealRepository(Api)
-    }
-    private val mealDao by lazy { AppDatabase.getDatabase(requireContext()).mealDao()  }
-    private val favouriteDao by lazy { AppDatabase.getDatabase(requireContext()).favoriteDao() }
-    private val favRepo by lazy { FavouriteRepo(favouriteDao,mealDao) }
-
-
-    private val viewModel by viewModels< RecipeDetailsViewModel> { RecipeDetailsViewModelFactory(favRepo,mealRepo) }
-
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?,
-    ): View {
-        _binding = FragmentDetailsBinding.inflate(inflater, container, false)
-        return binding.root
-    }
+class DetailsFragment : Fragment(R.layout.fragment_details) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        val mealImageView: ImageView = view.findViewById(R.id.imageDetails)
+        val mealTitleView: TextView = view.findViewById(R.id.recipeTitle)
+        val mealCategoryView: TextView = view.findViewById(R.id.tvMealCategory)
+        val mealAreaView: TextView = view.findViewById(R.id.tvMealArea)
+        val mealInstructionsView: TextView = view.findViewById(R.id.tvInstructions)
+        val expandText: TextView = view.findViewById(R.id.tvExpand)
+        val webView: WebView = view.findViewById(R.id.webViewDetails)
+        val backButton: ImageButton = view.findViewById(R.id.btnBack)
+        val favButton: ImageButton = view.findViewById(R.id.btnFavorite)
 
-        val mealId = arguments?.getString("meal_id") ?: ""
+        val args: DetailsFragmentArgs by navArgs()
 
+        var isFavorite = args.mealFavorite
 
+        // عرض البيانات
+        mealTitleView.text = args.mealName
+        mealCategoryView.text = "Category: ${args.mealCategory}"
+        mealAreaView.text = "Area: ${args.mealArea}"
+        mealInstructionsView.text = args.mealInstructions
 
-        viewModel.getMealById(mealId)
-    }
+        // إعداد الفيديو
+        args.mealVideo.takeIf { it.isNotEmpty() }?.let { url ->
+            val embedUrl = url.replace("watch?v=", "embed/")
+            webView.webViewClient = WebViewClient()
+            val webSettings: WebSettings = webView.settings
+            webSettings.javaScriptEnabled = true
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
+            val videoEmbed = """
+                <html>
+                    <body style="margin:0;padding:0;">
+                        <iframe width="100%" height="100%" 
+                            src="$embedUrl?autoplay=0" 
+                            frameborder="0" allowfullscreen>
+                        </iframe>
+                    </body>
+                </html>
+            """
+            webView.loadData(videoEmbed, "text/html", "utf-8")
+        }
+
+        Glide.with(requireContext())
+            .load(args.mealThumb)
+            .into(mealImageView)
+
+        // زرار رجوع
+        backButton.setOnClickListener { findNavController().navigateUp() }
+
+        // Favorite toggle
+        fun updateFavoriteIcon() {
+            val iconRes = if (isFavorite)
+                R.drawable.ic_favorite_filled
+            else
+                R.drawable.ic_favorite
+            favButton.setImageResource(iconRes)
+        }
+        updateFavoriteIcon()
+
+        favButton.setOnClickListener {
+            isFavorite = !isFavorite
+            updateFavoriteIcon()
+        }
+
+        // Show more / Show less للـ instructions
+        var isExpanded = false
+        expandText.setOnClickListener {
+            if (isExpanded) {
+                mealInstructionsView.maxLines = 3
+                expandText.text = getString(R.string.show_more)
+                isExpanded = false
+            } else {
+                mealInstructionsView.maxLines = Int.MAX_VALUE
+                expandText.text = getString(R.string.show_less)
+                isExpanded = true
+            }
+        }
     }
 }
