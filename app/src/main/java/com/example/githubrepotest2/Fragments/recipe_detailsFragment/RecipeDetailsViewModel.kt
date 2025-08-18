@@ -29,6 +29,16 @@ class RecipeDetailsViewModel (private val favRepo: FavouriteRepo,
     }
 
 
+    fun toggleFavorite(meal: Meal) {
+        viewModelScope.launch {
+            meal.isFavorite = !meal.isFavorite
+            favRepo.upsertFavourite(meal, "email" )
+        }
+    }
+
+
+
+
     fun getUserFavourites(email:String){
         viewModelScope.launch {
             val list : List<Meal> = favRepo.getFavourites(email)

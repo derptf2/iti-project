@@ -14,7 +14,14 @@
         <action
             android:id="@+id/action_homeFragment_to_detailsFragment"
             app:destination="@id/detailsFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_favoritesFragment"
+            app:destination="@id/favoritesFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_searchFragment"
+            app:destination="@id/searchFragment" />
     </fragment>
+
     <fragment
         android:id="@+id/searchFragment"
         android:name="com.example.githubrepotest2.Fragments.searchFragment.SearchFragment"
@@ -27,13 +34,38 @@
         tools:layout="@layout/fragment_favourites" />
     <fragment
         android:id="@+id/detailsFragment"
-        android:name="com.example.githubrepotest2.Fragments.recipe_detailsFragment.DetailsFragment"
+        android:name="com.example.githubrepotest2.Fragments.detailsFragment.DetailsFragment"
         android:label="fragment_details"
         tools:layout="@layout/fragment_details">
         <argument
             android:name="mealId"
             app:argType="string" />
+        <argument
+            android:name="mealName"
+            app:argType="string" />
+        <argument
+            android:name="mealThumb"
+            app:argType="string" />
+        <argument
+            android:name="mealInstructions"
+            app:argType="string" />
+        <argument
+            android:name="mealCategory"
+            app:argType="string" />
+        <argument
+            android:name="mealArea"
+            app:argType="string" />
+        <argument
+            android:name="mealTag"
+            app:argType="string" />
+        <argument
+            android:name="mealVideo"
+            app:argType="string" />
+        <argument
+            android:name="mealFavorite"
+            app:argType="boolean" />
     </fragment>
+
     <fragment
         android:id="@+id/aboutFragment"
         android:name="com.example.githubrepotest2.Fragments.aboutFragment.aboutFragment"

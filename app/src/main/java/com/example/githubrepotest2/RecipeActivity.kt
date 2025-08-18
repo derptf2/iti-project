@@ -1,25 +1,22 @@
 package com.example.githubrepotest2
 
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import com.google.android.material.bottomnavigation.BottomNavigationView
-import com.example.githubrepotest2.dataManagement.data.Api
-//import com.example.githubrepotest2.dataManagement.repo.MealRepository
-import com.example.githubrepotest2.databinding.ActivityRecipeBinding
+import com.google.android.material.appbar.MaterialToolbar
 
 class RecipeActivity : AppCompatActivity() {
 
+    /*  val repo by lazy {
+          MealRepository(Api)
+      }*/
 
-  /*  val repo by lazy {
-        MealRepository(Api)
-    }*/
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -32,8 +29,21 @@ class RecipeActivity : AppCompatActivity() {
 
         bottomNavigationView.setupWithNavController(navController)
 
-      /* val binding = ActivityRecipeBinding.inflate(layoutInflater)
-        setContentView(binding.root)*/
+        val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
+        setSupportActionBar(toolbar)
+
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            when (destination.id) {
+                R.id.homeFragment -> title = "Welcome"
+                R.id.favoritesFragment -> title = "Your Favorites"
+                R.id.searchFragment -> title = "Search here"
+                R.id.aboutFragment -> title = "About App & Creators"
+            }
+        }
+
+
+        /* val binding = ActivityRecipeBinding.inflate(layoutInflater)
+          setContentView(binding.root)*/
 
         /*val mealId = intent.getStringExtra("meal_id") ?: return*/
 
@@ -45,8 +55,25 @@ class RecipeActivity : AppCompatActivity() {
 //                binding.ingredientsTv.text = it.getFormattedIngredients().joinToString("\n")
 //            }
 //        }
-
-
-
     }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.options_menu, menu) // غير الاسم لو اسم الملف مختلف
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        val navController = findNavController(R.id.nav_host_fragment)
+        return when (item.itemId) {
+            R.id.aboutFragment -> {
+                navController.navigate(R.id.aboutFragment)
+                true
+            }
+            R.id.signout -> {
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+
 }

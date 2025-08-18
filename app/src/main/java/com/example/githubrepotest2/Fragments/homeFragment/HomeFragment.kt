@@ -16,8 +16,11 @@ import com.example.githubrepotest2.dataManagement.repo.UserRepo
 import com.example.githubrepotest2.databinding.FragmentHomeBinding
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
+
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
+
+    private lateinit var homeAdapter: HomeAdapter
 
     private val viewModel: HomeViewModel by viewModels {
         HomeViewModelFactory(
@@ -30,8 +33,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             sharedPreferences = requireContext().getSharedPreferences("user", Context.MODE_PRIVATE)
         )
     }
-
-    private lateinit var homeAdapter: HomeAdapter
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -48,16 +49,27 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     private fun setupAdapter() {
         homeAdapter = HomeAdapter(
             meals = emptyList(),
-            onFavoriteClick = { meal ->  // meal is already a Meal object
+            onFavoriteClick = { meal ->
                 getCurrentUserEmail()?.let { email ->
                     viewModel.toggleFavorite(meal, email)
                 }
             },
             onItemClick = { meal ->
-                findNavController().navigate(
-                    HomeFragmentDirections.actionHomeFragmentToDetailsFragment(meal.idMeal)
-                )
+                val action = HomeFragmentDirections
+                    .actionHomeFragmentToDetailsFragment(
+                        mealId = meal.idMeal,
+                        mealName = meal.mealName ?: "",
+                        mealThumb = meal.thumbnail ?: "",
+                        mealInstructions = meal.instructions ?: "",
+                        mealCategory = meal.category ?: "",
+                        mealArea = meal.area ?: "",
+                        mealTag = meal.tags ?: "",
+                        mealVideo = meal.youtube ?: "",
+                        mealFavorite = meal.isFavorite
+                    )
+                findNavController().navigate(action)
             }
+
         )
 
         binding.rvHome.apply {
