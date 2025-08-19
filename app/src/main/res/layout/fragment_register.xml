@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/login_and_register"
+    android:background="@drawable/about_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -18,7 +18,7 @@
             android:layout_marginBottom="32dp"
             android:fontFamily="cursive"
             android:text="Register"
-            android:textColor="@color/white"
+            android:textColor="#FF5722"
             android:textSize="64sp"
             android:textStyle="bold" />
 
@@ -26,39 +26,44 @@
             android:id="@+id/etEmail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#C8C0C0"
+            android:layout_marginStart="20dp"
             android:hint="Email"
             android:inputType="textEmailAddress"
-            android:padding="12dp" />
+            android:padding="12dp"
+            android:textColor="@color/black"
+            android:textColorHint="@color/black" />
 
         <EditText
             android:id="@+id/etPassword"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
             android:layout_marginTop="16dp"
-            android:background="#C8C0C0"
             android:hint="Password"
             android:inputType="textPassword"
-            android:padding="12dp" />
+            android:padding="12dp"
+            android:textColor="@color/black"
+            android:textColorHint="@color/black" />
+
 
         <Button
             android:id="@+id/btnRegister"
-            android:layout_width="250dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:background="#FF5722"
-            android:text="Register"
-            android:textSize="20sp"/>
+            android:layout_width="130dp"
+            android:layout_height="55dp"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="#4CAF50"
+            android:text="Register!"
+            android:textSize="20sp" />
 
         <TextView
             android:id="@+id/tvGoLogin"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="5dp"
             android:text="Already have an account? Login"
+            android:textColor="@color/black"
             android:textSize="20sp"
-            android:textColor="#F0EAEA"
-            android:textStyle="bold" />
+            android:textStyle="italic" />
 
     </LinearLayout>
 </ScrollView>

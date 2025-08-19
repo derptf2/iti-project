@@ -33,9 +33,9 @@ class RecipeActivity : AppCompatActivity() {
 
 
         val toolbarTitle = findViewById<TextView>(R.id.tvToolbarTitle)
+        val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
+        setSupportActionBar(toolbar)
 
-
-        // Update title based on destination
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
                 R.id.homeFragment -> toolbarTitle.text = "Main Dishes"
@@ -72,7 +72,7 @@ class RecipeActivity : AppCompatActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         val navController = findNavController(R.id.nav_host_fragment)
         return when (item.itemId) {
-            R.id.aboutFragment -> {
+            R.id.about -> {
                 navController.navigate(R.id.aboutFragment)
                 true
             }
