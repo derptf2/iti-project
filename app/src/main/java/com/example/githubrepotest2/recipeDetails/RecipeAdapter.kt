@@ -12,7 +12,7 @@ import com.example.githubrepotest2.dataManagement.data.listItems.Recipe
 import com.example.githubrepotest2.dataManagement.model.Meal
 
 class RecipeAdapter(
-    private val recipes: MutableList<Meal>,
+    private var recipes: List<Meal>,
     private val onItemClick: (Meal) -> Unit,
     private val onFavoriteClick: (Meal) -> Unit
 ) : RecyclerView.Adapter<RecipeAdapter.RecipeViewHolder>() {
@@ -56,7 +56,10 @@ class RecipeAdapter(
             onFavoriteClick(recipe)
         }
     }
-
+    fun updateData(newMeals: List<Meal>) {
+        recipes = newMeals
+        notifyDataSetChanged()
+    }
     override fun getItemCount(): Int = recipes.size
 }
 

@@ -85,11 +85,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
             lifecycleScope.launch {
                 try {
                     val email = getCurrentUserEmail() ?: return@launch
-                    if (meal.isFavorite) {
-                        viewModel.deleteFavourite(meal, email)
-                    } else {
-                        viewModel.insertFavourite(meal, email)
-                    }
+                    viewModel.toggleFavorite(meal,email)
                     // Update UI immediately
                     meal.isFavorite = !meal.isFavorite
                     adapter.notifyItemChanged(mealList.indexOf(meal))
@@ -150,6 +146,8 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
                 }
             }
         )
+//        to observe favorite changes
+
 
         // Observe search results
         viewModel.SearchList.observe(viewLifecycleOwner) { meals ->
@@ -157,6 +155,18 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
             meals?.let { mealList.addAll(it) }
             adapter.notifyDataSetChanged()
             toggleNoResultsVisibility(meals.isNullOrEmpty())
+
+            viewModel.favorites.observe(viewLifecycleOwner) { favorites ->
+                favorites?.let {
+                    // Update the adapter if needed
+                    viewModel.SearchList.value?.let { currentMeals ->
+                        val updatedMeals = currentMeals.map { meal ->
+                            meal.copy(isFavorite = favorites.any { it.idMeal == meal.idMeal })
+                        }
+                        adapter.updateData(updatedMeals)
+                    }
+                }
+            }
         }
 
         viewModel.errorMessage.observe(viewLifecycleOwner) { error ->
@@ -242,6 +252,11 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         selectedCategory?.let { outState.putString("selected_category", it) }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.getFavorites(getCurrentUserEmail())
     }
 }
 

@@ -72,33 +72,45 @@ class SearchViewModel(
     private val _checking = MutableLiveData<Boolean>()
     val checking: LiveData<Boolean> get() = _checking
 
-    fun getFavorites(email: String) {
+    fun getFavorites(email: String?) {
         viewModelScope.launch(Dispatchers.IO) {
             val favoritesList = favRepo.getFavourites(email)
             _favorites.postValue(favoritesList)
         }
     }
-    fun insertFavourite(meal: Meal, email: String) {
+    fun toggleFavorite(meal: Meal, email: String) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                favRepo.upsertFavourite(meal, email,mealRepo)
+                // Get current state from database
+                val isCurrentlyFavorite = favRepo.isFavorite(meal.idMeal, email)
+
+                if (isCurrentlyFavorite) {
+                    favRepo.deleteFavourite(meal, email)
+                } else {
+                    // Get complete meal details only if needed
+                    val mealResponse = mealRepo.lookupMealById(meal.idMeal)
+                    val completeMeal = mealResponse.meals?.firstOrNull() ?: meal
+                    favRepo.upsertFavourite(completeMeal, email, mealRepo)
+                }
+
+                // Update the random meal list with new favorite status
+                _SearchList.value?.let { currentList ->
+                    val updatedList = currentList.map {
+                        if (it.idMeal == meal.idMeal) {
+                            it.copy(isFavorite = !isCurrentlyFavorite)
+                        } else {
+                            it
+                        }
+                    }
+                    _SearchList.postValue(updatedList)
+                }
+
+                // Also update favorites list if needed
                 getFavorites(email)
             } catch (e: Exception) {
-                Log.e("SearchVM", "Insert failed", e)
+                Log.e("HomeViewModel", "Error toggling favorite", e)
             }
         }
-    }
-
-    fun deleteFavourite(meal: Meal, email: String) {
-        viewModelScope.launch(Dispatchers.IO) {
-            try {
-                favRepo.deleteFavourite(meal, email)
-                getFavorites(email)
-            } catch (e: Exception) {
-                Log.e("SearchVM", "Delete failed", e)
-            }
-        }
-
     }
     // In SearchViewModel
     fun filterByArea(area: String) {
