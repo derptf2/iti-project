@@ -1,5 +1,6 @@
 package com.example.githubrepotest2.fragments.recipe_detailsFragment
 
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -90,7 +91,9 @@ class RecipeDetailsFragment : Fragment() {
 
         btnFavorite.setOnClickListener {
             currentMeal?.let { meal ->
-                viewModel.toggleFavorite(meal, userEmail)
+                getCurrentUserEmail()?.let { email ->
+                    viewModel.toggleFavorite(meal, email)
+                }
             }
         }
 
@@ -119,9 +122,12 @@ class RecipeDetailsFragment : Fragment() {
             webViewDetails.loadUrl(url)
         }
     }
-
+    private fun getCurrentUserEmail(): String? {
+        return requireContext().getSharedPreferences("user", Context.MODE_PRIVATE)
+            .getString("user_email", null)
+    }
     override fun onResume() {
         super.onResume()
-        viewModel.getUserFavourites(userEmail)
+        viewModel.getFavorites(getCurrentUserEmail())
     }
 }

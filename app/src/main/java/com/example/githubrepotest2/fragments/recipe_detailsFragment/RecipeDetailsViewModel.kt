@@ -7,6 +7,7 @@ import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import com.example.githubrepotest2.dataManagement.repo.MealRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlin.collections.map
 
 class RecipeDetailsViewModel(
     private val favRepo: FavouriteRepo,
@@ -34,46 +35,67 @@ class RecipeDetailsViewModel(
     fun toggleFavorite(meal: Meal, email: String) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
+                // Get current state from database
                 val isCurrentlyFavorite = favRepo.isFavorite(meal.idMeal, email)
 
                 if (isCurrentlyFavorite) {
                     favRepo.deleteFavourite(meal, email)
                 } else {
+                    // Get complete meal details only if needed
                     val mealResponse = mealRepo.lookupMealById(meal.idMeal)
                     val completeMeal = mealResponse.meals?.firstOrNull() ?: meal
                     favRepo.upsertFavourite(completeMeal, email, mealRepo)
                 }
 
-                getUserFavourites(email)
+                // Update the random meal list with new favorite status
+                _userFavorites.value?.let { currentList ->
+                    val updatedList = currentList.map {
+                        if (it.idMeal == meal.idMeal) {
+                            it.copy(isFavorite = !isCurrentlyFavorite)
+                        } else {
+                            it
+                        }
+                    }
+                    _userFavorites.postValue(updatedList)
+                }
+
+                // Also update favorites list if needed
+                getFavorites(email)
             } catch (e: Exception) {
-                Log.e("RecipeDetailsVM", "Error toggling favorite", e)
+                Log.e("HomeViewModel", "Error toggling favorite", e)
             }
         }
     }
 
-    fun getUserFavourites(email: String) {
+//    fun getUserFavourites(email: String) {
+//        viewModelScope.launch(Dispatchers.IO) {
+//            try {
+//                val list: List<Meal> = favRepo.getFavourites(email)
+//                _userFavorites.postValue(list)
+//            } catch (e: Exception) {
+//                Log.e("RecipeDetailsVM", "Error getting favorites", e)
+//            }
+//        }
+//    }
+    fun getFavorites(email: String?) {
         viewModelScope.launch(Dispatchers.IO) {
-            try {
-                val list: List<Meal> = favRepo.getFavourites(email)
-                _userFavorites.postValue(list)
-            } catch (e: Exception) {
-                Log.e("RecipeDetailsVM", "Error getting favorites", e)
-            }
-        }
-    }
+            val favoritesList = favRepo.getFavourites(email)
+            _userFavorites.postValue(favoritesList)
 
-    fun insertFavourite(meal: Meal, email: String) {
-        viewModelScope.launch(Dispatchers.IO) {
-            favRepo.upsertFavourite(meal, email, mealRepo)
-            getUserFavourites(email)
         }
     }
-
-    fun deleteUserFavourite(meal: Meal, email: String) {
-        viewModelScope.launch(Dispatchers.IO) {
-            favRepo.deleteFavourite(meal, email)
-            getUserFavourites(email)
-        }
-    }
+//    fun insertFavourite(meal: Meal, email: String) {
+//        viewModelScope.launch(Dispatchers.IO) {
+//            favRepo.upsertFavourite(meal, email, mealRepo)
+//            getUserFavourites(email)
+//        }
+//    }
+//
+//    fun deleteUserFavourite(meal: Meal, email: String) {
+//        viewModelScope.launch(Dispatchers.IO) {
+//            favRepo.deleteFavourite(meal, email)
+//            getUserFavourites(email)
+//        }
+//    }
 }
 
