@@ -2,7 +2,9 @@ package com.example.githubrepotest2.fragments.homeFragment
 
 import android.content.Context
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
@@ -12,43 +14,12 @@ import com.example.githubrepotest2.dataManagement.AppDatabase
 import com.example.githubrepotest2.dataManagement.data.Api
 import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import com.example.githubrepotest2.dataManagement.repo.MealRepository
-import com.example.githubrepotest2.dataManagement.repo.UserRepo
 import com.example.githubrepotest2.databinding.FragmentHomeBinding
 
-
-class HomeFragment : Fragment(R.layout.fragment_home) {
-
-    private var _binding: FragmentHomeBinding? = null
-    private val binding get() = _binding!!
-
-    private lateinit var homeAdapter: HomeAdapter
-
-    private val viewModel: HomeViewModel by viewModels {
-        HomeViewModelFactory(
-            mealRepo = MealRepository(Api),
-            favRepo = FavouriteRepo(
-                AppDatabase.getDatabase(requireContext()).favoriteDao(),
-                AppDatabase.getDatabase(requireContext()).mealDao()
-            ),
-            userRepo = UserRepo(AppDatabase.getDatabase(requireContext()).userDao()),
-            sharedPreferences = requireContext().getSharedPreferences("user", Context.MODE_PRIVATE)
-        )
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        _binding = FragmentHomeBinding.bind(view)
-
-        setupAdapter()
-        setupObservers()
-
-        if (viewModel.randomMealList.value.isNullOrEmpty()) {
-            viewModel.getRandomMealList()
-        }
-    }
-
-    private fun setupAdapter() {
-        homeAdapter = HomeAdapter(
+class HomeFragment : Fragment() {
+    private val binding: FragmentHomeBinding by lazy { FragmentHomeBinding.inflate(layoutInflater) }
+    private val homeAdapter: HomeAdapter by lazy {
+        HomeAdapter(
             meals = emptyList(),
             onFavoriteClick = { meal ->
                 getCurrentUserEmail()?.let { email ->
@@ -56,7 +27,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 }
             },
             onItemClick = { meal ->
-                // Use SafeArgs directions
                 val direction = HomeFragmentDirections.actionHomeFragmentToDetailsFragment(
                     mealId = meal.idMeal,
                     mealName = meal.mealName ?: "",
@@ -70,9 +40,40 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 )
                 findNavController().navigate(direction)
             }
-
         )
+    }
 
+    private val viewModel: HomeViewModel by viewModels {
+        HomeViewModelFactory(
+            mealRepo = MealRepository(Api),
+            favRepo = FavouriteRepo(
+                AppDatabase.getDatabase(requireContext()).favoriteDao(),
+                AppDatabase.getDatabase(requireContext()).mealDao()
+            ),
+            sharedPreferences = requireContext().getSharedPreferences("user", Context.MODE_PRIVATE)
+        )
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        setupRecyclerView()
+        setupObservers()
+
+        if (viewModel.randomMealList.value.isNullOrEmpty()) {
+            viewModel.getRandomMealList()
+        }
+    }
+
+    private fun setupRecyclerView() {
         binding.rvHome.apply {
             adapter = homeAdapter
             layoutManager = LinearLayoutManager(requireContext())
@@ -86,10 +87,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 homeAdapter.updateData(it)
             }
         }
-        //to observe favorite changes
+
         viewModel.favorites.observe(viewLifecycleOwner) { favorites ->
             favorites?.let {
-                // Update the adapter if needed
                 viewModel.randomMealList.value?.let { currentMeals ->
                     val updatedMeals = currentMeals.map { meal ->
                         meal.copy(isFavorite = favorites.any { it.idMeal == meal.idMeal })
@@ -103,11 +103,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     private fun getCurrentUserEmail(): String? {
         return requireContext().getSharedPreferences("user", Context.MODE_PRIVATE)
             .getString("user_email", null)
-    }
-
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
     }
 
     override fun onResume() {

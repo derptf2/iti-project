@@ -32,22 +32,17 @@ class HomeAdapter(
     override fun onBindViewHolder(holder: MealViewHolder, position: Int) {
         val meal = meals[position]
 
-        // Load recipe image
         Glide.with(holder.itemView.context)
             .load(meal.thumbnail)
             .centerCrop()
             .into(holder.mealThumb)
 
-        // Set recipe name
         holder.mealName.text = meal.mealName
         holder.tag.text = meal.tags
 
-        // Update favorite icon
         updateFavoriteIcon(holder, meal)
 
-
         holder.favoriteIcon.setOnClickListener {
-            Log.i("HomeViewModel", "favourite icon clicked ")
             onFavoriteClick(meal)
         }
 

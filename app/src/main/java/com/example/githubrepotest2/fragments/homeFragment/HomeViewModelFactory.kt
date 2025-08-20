@@ -9,14 +9,12 @@ import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import com.example.githubrepotest2.dataManagement.repo.MealRepository
 import com.example.githubrepotest2.dataManagement.repo.UserRepo
 
-class HomeViewModelFactory (
-                             private val mealRepo: MealRepository,
+class HomeViewModelFactory (private val mealRepo: MealRepository,
                             private val favRepo: FavouriteRepo,
-                            private val userRepo: UserRepo,
                             private val sharedPreferences: SharedPreferences) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return if (modelClass.isAssignableFrom(HomeViewModel::class.java)) {
-            HomeViewModel(mealRepo,favRepo,userRepo,sharedPreferences) as T
+            HomeViewModel(mealRepo,favRepo,sharedPreferences) as T
         } else {
             throw IllegalArgumentException("Unknown ViewModel class")
         }

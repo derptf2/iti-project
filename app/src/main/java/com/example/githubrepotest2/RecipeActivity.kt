@@ -15,10 +15,6 @@ import com.google.android.material.appbar.MaterialToolbar
 
 class RecipeActivity : AppCompatActivity() {
 
-    /*  val repo by lazy {
-          MealRepository(Api)
-      }*/
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -42,26 +38,9 @@ class RecipeActivity : AppCompatActivity() {
                 R.id.searchFragment -> toolbarTitle.text = "Search Recipes"
                 R.id.favoritesFragment -> toolbarTitle.text = "Favorites"
                 R.id.aboutFragment -> toolbarTitle.text = "About Creators"
-                // Add more cases for other fragments as needed
-                else -> toolbarTitle.text = "Recipe Explorer" // Default title
+                else -> toolbarTitle.text = "Recipe Explorer"
             }
         }
-
-
-
-        /* val binding = ActivityRecipeBinding.inflate(layoutInflater)
-          setContentView(binding.root)*/
-
-        /*val mealId = intent.getStringExtra("meal_id") ?: return*/
-
-//        viewModel.meal.observe(this) { meal ->
-//            meal?.let {
-//                binding.titleTv.text = it.mealName
-//                binding.descriptionTv.text = it.instructions
-//                Glide.with(this).load(it.thumbnail).into(binding.productImage)
-//                binding.ingredientsTv.text = it.getFormattedIngredients().joinToString("\n")
-//            }
-//        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {

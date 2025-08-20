@@ -6,21 +6,18 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.githubrepotest2.R
 import com.example.githubrepotest2.dataManagement.model.Meal
 import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import com.example.githubrepotest2.dataManagement.repo.MealRepository
-import com.example.githubrepotest2.dataManagement.repo.UserRepo
-import com.example.githubrepotest2.fragments.homeFragment.HomeAdapter.MealViewHolder
 import com.google.gson.Gson
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlin.random.Random
+import androidx.core.content.edit
 
 class HomeViewModel(
     private val mealRepo: MealRepository,
     private val favRepo: FavouriteRepo,
-    private val userRepo: UserRepo,
     private val sharedPreferences: SharedPreferences
 ) : ViewModel() {
 
@@ -38,9 +35,9 @@ class HomeViewModel(
             val randomMealItems = randomMealResponse.meals ?: emptyList()
 
             _randomMealList.postValue(randomMealItems)
-            sharedPreferences.edit()
-                .putString("random_meal_list_key", Gson().toJson(randomMealItems))
-                .apply()
+            sharedPreferences.edit {
+                putString("random_meal_list_key", Gson().toJson(randomMealItems))
+            }
         }
     }
 
