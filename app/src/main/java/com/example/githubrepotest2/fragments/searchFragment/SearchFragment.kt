@@ -148,22 +148,22 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
     }
 
     private fun setupObservers() {
-        // Search list observer
+        // Observe search results
         viewModel.SearchList.observe(viewLifecycleOwner) { meals ->
             mealList.clear()
             meals?.let { mealList.addAll(it) }
             adapter.notifyDataSetChanged()
             toggleNoResultsVisibility(meals.isNullOrEmpty())
-        }
 
-        // Favorites observer
-        viewModel.favorites.observe(viewLifecycleOwner) { favorites ->
-            favorites?.let {
-                viewModel.SearchList.value?.let { currentMeals ->
-                    val updatedMeals = currentMeals.map { meal ->
-                        meal.copy(isFavorite = favorites.any { it.idMeal == meal.idMeal })
+            viewModel.favorites.observe(viewLifecycleOwner) { favorites ->
+                favorites?.let {
+                    // Update the adapter if needed
+                    viewModel.SearchList.value?.let { currentMeals ->
+                        val updatedMeals = currentMeals.map { meal ->
+                            meal.copy(isFavorite = favorites.any { it.idMeal == meal.idMeal })
+                        }
+                        adapter.updateData(updatedMeals)
                     }
-                    adapter.updateData(updatedMeals)
                 }
             }
         }
