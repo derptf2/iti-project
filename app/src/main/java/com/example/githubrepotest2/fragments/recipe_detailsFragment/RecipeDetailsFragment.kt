@@ -22,6 +22,7 @@ import com.example.githubrepotest2.dataManagement.model.Meal
 import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import com.example.githubrepotest2.dataManagement.repo.MealRepository
 import com.example.githubrepotest2.dataManagement.data.Api
+import kotlin.collections.any
 
 class RecipeDetailsFragment : Fragment() {
 
@@ -76,17 +77,19 @@ class RecipeDetailsFragment : Fragment() {
             meal?.let {
                 currentMeal = it
                 bindMealDetails(it)
+                // Update favorite icon when meal data is loaded
+                viewModel.userFavorites.value?.let { favorites ->
+                    val isFav = favorites.any { fav -> fav.idMeal == it.idMeal }
+                    updateFavoriteIcon(isFav)
+                }
             }
+
         })
 
-        viewModel.userFavorites.observe(viewLifecycleOwner, Observer { favList ->
-            val isFav = favList.any { it.idMeal == currentMeal?.idMeal }
-            btnFavorite.setImageResource(
-                if (isFav)
-                    R.drawable.ic_favorite_filled
-                else
-                    R.drawable.ic_favorite
-            )
+
+        viewModel.userFavorites.observe(viewLifecycleOwner, Observer { favorites ->
+            val isFav = favorites?.any { it.idMeal == currentMeal?.idMeal } ?: false
+            updateFavoriteIcon(isFav)
         })
 
         btnFavorite.setOnClickListener {
@@ -129,5 +132,13 @@ class RecipeDetailsFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         viewModel.getFavorites(getCurrentUserEmail())
+    }
+    private fun updateFavoriteIcon(isFavorite: Boolean) {
+        btnFavorite.setImageResource(
+            if (isFavorite)
+                R.drawable.ic_favorite_filled
+            else
+                R.drawable.ic_favorite
+        )
     }
 }

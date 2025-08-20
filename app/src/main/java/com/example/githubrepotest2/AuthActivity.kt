@@ -18,7 +18,6 @@ class AuthActivity : AppCompatActivity() {
 
     private val mealDao by lazy { AppDatabase.getDatabase(this).mealDao() }
 
-    //    private val mealRepository by lazy { mealRepository(mealDao) }
     private val favouriteDao by lazy { AppDatabase.getDatabase(this).favoriteDao() }
     private val favouriteRepo by lazy { FavouriteRepo(favouriteDao, mealDao) }
 
