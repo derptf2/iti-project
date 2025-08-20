@@ -56,20 +56,12 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 }
             },
             onItemClick = { meal ->
-                // Use SafeArgs directions
                 val direction = HomeFragmentDirections.actionHomeFragmentToDetailsFragment(
-                    mealId = meal.idMeal,
-                    mealName = meal.mealName ?: "",
-                    mealThumb = meal.thumbnail ?: "",
-                    mealInstructions = meal.instructions ?: "",
-                    mealCategory = meal.category ?: "",
-                    mealArea = meal.area ?: "",
-                    mealTag = meal.tags ?: "",
-                    mealVideo = meal.youtube ?: "",
-                    mealFavorite = meal.isFavorite
+                    mealId = meal.idMeal
                 )
                 findNavController().navigate(direction)
             }
+
 
         )
 

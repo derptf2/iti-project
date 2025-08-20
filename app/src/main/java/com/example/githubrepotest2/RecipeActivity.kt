@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -14,10 +15,6 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.appbar.MaterialToolbar
 
 class RecipeActivity : AppCompatActivity() {
-
-    /*  val repo by lazy {
-          MealRepository(Api)
-      }*/
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,41 +28,48 @@ class RecipeActivity : AppCompatActivity() {
 
         bottomNavigationView.setupWithNavController(navController)
 
-
         val toolbarTitle = findViewById<TextView>(R.id.tvToolbarTitle)
         val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
-                R.id.homeFragment -> toolbarTitle.text = "Main Dishes"
-                R.id.searchFragment -> toolbarTitle.text = "Search Recipes"
-                R.id.favoritesFragment -> toolbarTitle.text = "Favorites"
-                R.id.aboutFragment -> toolbarTitle.text = "About Creators"
-                // Add more cases for other fragments as needed
-                else -> toolbarTitle.text = "Recipe Explorer" // Default title
+                R.id.homeFragment -> {
+                    bottomNavigationView.visibility = View.VISIBLE
+                    supportActionBar?.setDisplayHomeAsUpEnabled(false)
+                    toolbarTitle.text = "Main Dishes"
+                }
+                R.id.searchFragment -> {
+                    bottomNavigationView.visibility = View.VISIBLE
+                    supportActionBar?.setDisplayHomeAsUpEnabled(false)
+                    toolbarTitle.text = "Search Recipes"
+                }
+                R.id.favoritesFragment -> {
+                    bottomNavigationView.visibility = View.VISIBLE
+                    supportActionBar?.setDisplayHomeAsUpEnabled(false)
+                    toolbarTitle.text = "Favorites"
+                }
+                R.id.aboutFragment -> {
+                    bottomNavigationView.visibility = View.GONE
+                    supportActionBar?.setDisplayHomeAsUpEnabled(true)
+                    toolbarTitle.text = "About Creators"
+                }
+                R.id.detailsFragment -> {
+                    bottomNavigationView.visibility = View.GONE
+                    supportActionBar?.setDisplayHomeAsUpEnabled(true)
+                    toolbarTitle.text = "Recipe Explorer"
+                }
+                else -> {
+                    bottomNavigationView.visibility = View.VISIBLE
+                    supportActionBar?.setDisplayHomeAsUpEnabled(false)
+                    toolbarTitle.text = "Recipe Explorer"
+                }
             }
         }
-
-
-
-        /* val binding = ActivityRecipeBinding.inflate(layoutInflater)
-          setContentView(binding.root)*/
-
-        /*val mealId = intent.getStringExtra("meal_id") ?: return*/
-
-//        viewModel.meal.observe(this) { meal ->
-//            meal?.let {
-//                binding.titleTv.text = it.mealName
-//                binding.descriptionTv.text = it.instructions
-//                Glide.with(this).load(it.thumbnail).into(binding.productImage)
-//                binding.ingredientsTv.text = it.getFormattedIngredients().joinToString("\n")
-//            }
-//        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        menuInflater.inflate(R.menu.options_menu, menu) // غير الاسم لو اسم الملف مختلف
+        menuInflater.inflate(R.menu.options_menu, menu)
         return true
     }
 
@@ -86,8 +90,16 @@ class RecipeActivity : AppCompatActivity() {
                 finish()
                 true
             }
+            android.R.id.home -> { // زر الرجوع في الـ Toolbar
+                onBackPressedDispatcher.onBackPressed()
+                true
+            }
             else -> super.onOptionsItemSelected(item)
         }
     }
 
+    override fun onSupportNavigateUp(): Boolean {
+        val navController = findNavController(R.id.nav_host_fragment)
+        return navController.navigateUp() || super.onSupportNavigateUp()
+    }
 }
