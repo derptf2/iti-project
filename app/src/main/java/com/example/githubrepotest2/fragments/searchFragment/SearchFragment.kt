@@ -220,7 +220,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
     }
 
     private fun toggleNoResultsVisibility(show: Boolean) {
-        binding.llNoResults.visibility = if (show) View.VISIBLE else View.GONE
+        binding.llNoResults?.visibility = if (show) View.VISIBLE else View.GONE
         binding.rvSearch.visibility = if (show) View.GONE else View.VISIBLE
     }
 
