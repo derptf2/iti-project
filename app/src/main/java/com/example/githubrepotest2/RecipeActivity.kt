@@ -31,6 +31,7 @@ class RecipeActivity : AppCompatActivity() {
         val toolbarTitle = findViewById<TextView>(R.id.tvToolbarTitle)
         val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
+        getSupportActionBar()?.setDisplayShowTitleEnabled(false)
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
