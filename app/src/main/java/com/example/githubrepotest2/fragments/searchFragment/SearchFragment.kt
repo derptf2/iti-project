@@ -202,6 +202,16 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
                     lifecycleScope.launch { filterMeals(item) }
                 }
             }
+
+            val params = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                marginEnd = resources.getDimensionPixelSize(R.dimen.category_button_spacing)
+            }
+            button.layoutParams = params
+
+
             linearLayout.addView(button)
         }
     }
