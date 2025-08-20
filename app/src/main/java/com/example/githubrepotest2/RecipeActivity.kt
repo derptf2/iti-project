@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -27,24 +28,48 @@ class RecipeActivity : AppCompatActivity() {
 
         bottomNavigationView.setupWithNavController(navController)
 
-
         val toolbarTitle = findViewById<TextView>(R.id.tvToolbarTitle)
         val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
-                R.id.homeFragment -> toolbarTitle.text = "Main Dishes"
-                R.id.searchFragment -> toolbarTitle.text = "Search Recipes"
-                R.id.favoritesFragment -> toolbarTitle.text = "Favorites"
-                R.id.aboutFragment -> toolbarTitle.text = "About Creators"
-                else -> toolbarTitle.text = "Recipe Explorer"
+                R.id.homeFragment -> {
+                    bottomNavigationView.visibility = View.VISIBLE
+                    supportActionBar?.setDisplayHomeAsUpEnabled(false)
+                    toolbarTitle.text = "Main Dishes"
+                }
+                R.id.searchFragment -> {
+                    bottomNavigationView.visibility = View.VISIBLE
+                    supportActionBar?.setDisplayHomeAsUpEnabled(false)
+                    toolbarTitle.text = "Search Recipes"
+                }
+                R.id.favoritesFragment -> {
+                    bottomNavigationView.visibility = View.VISIBLE
+                    supportActionBar?.setDisplayHomeAsUpEnabled(false)
+                    toolbarTitle.text = "Favorites"
+                }
+                R.id.aboutFragment -> {
+                    bottomNavigationView.visibility = View.GONE
+                    supportActionBar?.setDisplayHomeAsUpEnabled(true)
+                    toolbarTitle.text = "About Creators"
+                }
+                R.id.detailsFragment -> {
+                    bottomNavigationView.visibility = View.GONE
+                    supportActionBar?.setDisplayHomeAsUpEnabled(true)
+                    toolbarTitle.text = "Recipe Explorer"
+                }
+                else -> {
+                    bottomNavigationView.visibility = View.VISIBLE
+                    supportActionBar?.setDisplayHomeAsUpEnabled(false)
+                    toolbarTitle.text = "Recipe Explorer"
+                }
             }
         }
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        menuInflater.inflate(R.menu.options_menu, menu) // غير الاسم لو اسم الملف مختلف
+        menuInflater.inflate(R.menu.options_menu, menu)
         return true
     }
 
@@ -65,8 +90,16 @@ class RecipeActivity : AppCompatActivity() {
                 finish()
                 true
             }
+            android.R.id.home -> { // زر الرجوع في الـ Toolbar
+                onBackPressedDispatcher.onBackPressed()
+                true
+            }
             else -> super.onOptionsItemSelected(item)
         }
     }
 
+    override fun onSupportNavigateUp(): Boolean {
+        val navController = findNavController(R.id.nav_host_fragment)
+        return navController.navigateUp() || super.onSupportNavigateUp()
+    }
 }

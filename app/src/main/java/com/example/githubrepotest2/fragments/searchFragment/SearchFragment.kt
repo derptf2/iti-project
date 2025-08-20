@@ -67,14 +67,6 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
             // Navigate using SafeArgs
             val direction = SearchFragmentDirections.actionSearchFragmentToDetailsFragment(
                 mealId = meal.idMeal,
-                mealName = meal.mealName,
-                mealThumb = meal.thumbnail,
-                mealInstructions = meal.instructions,
-                mealCategory = meal.category,
-                mealArea = meal.area,
-                mealTag = meal.tags,
-                mealVideo = meal.youtube,
-                mealFavorite = meal.isFavorite
             )
             findNavController().navigate(direction)
         }, { meal ->

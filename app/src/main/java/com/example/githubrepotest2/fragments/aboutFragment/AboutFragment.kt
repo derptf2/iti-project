@@ -29,13 +29,13 @@ class AboutFragment : Fragment() {
         setupSocialClick(view, R.id.abdelmoneim_github, "https://github.com/Men3em-2005")
         setupSocialClick(view, R.id.peter_github, "https://github.com/derptf2")
         setupSocialClick(view, R.id.rahma_github, "https://github.com/Rahma-Atef527")
-        setupSocialClick(view, R.id.aya_github, "https://github.com/aya-profile")
+        setupSocialClick(view, R.id.aya_github, "https://github.com/ayamohamed-amg")
 
         // LinkedIn click listeners
         setupSocialClick(view, R.id.abdelmoneim_linkedin, "https://www.linkedin.com/in/abdelmoneim-mahmoud2005")
         setupSocialClick(view, R.id.peter_linkedin, "https://www.linkedin.com/in/peter-ehab-00a953357/")
         setupSocialClick(view, R.id.rahma_linkedin, "https://www.linkedin.com/in/rahma-atef-50133b32b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app")
-        setupSocialClick(view, R.id.aya_linkedin, "https://linkedin.com/in/aya-profile")
+        setupSocialClick(view, R.id.aya_linkedin, "https://www.linkedin.com/in/aya-mohamed-005bb3336?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app")
 
         return view
     }

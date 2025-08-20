@@ -5,10 +5,13 @@ import androidx.lifecycle.ViewModelProvider
 import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import com.example.githubrepotest2.dataManagement.repo.MealRepository
 
-class RecipeDetailsViewModelFactory (private val repo: FavouriteRepo,private val mealRepo: MealRepository) : ViewModelProvider.Factory {
+class RecipeDetailsViewModelFactory(
+    private val repo: FavouriteRepo,
+    private val mealRepo: MealRepository
+) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return if (modelClass.isAssignableFrom(RecipeDetailsViewModel::class.java)) {
-            RecipeDetailsViewModel(repo,mealRepo) as T
+            RecipeDetailsViewModel(repo, mealRepo) as T
         } else {
             throw IllegalArgumentException("Unknown ViewModel class")
         }
