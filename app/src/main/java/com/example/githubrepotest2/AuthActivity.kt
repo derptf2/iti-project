@@ -6,11 +6,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.githubrepotest2.dataManagement.AppDatabase
-import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
-import com.example.githubrepotest2.dataManagement.repo.UserRepo
 import com.example.githubrepotest2.onBoarding.OnBoardingActivity
-import kotlin.getValue
 
 class AuthActivity : AppCompatActivity() {
 

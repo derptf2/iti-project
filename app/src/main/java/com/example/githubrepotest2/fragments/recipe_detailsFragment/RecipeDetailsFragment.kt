@@ -8,7 +8,7 @@ import android.view.ViewGroup
 import android.webkit.WebViewClient
 import android.widget.ImageButton
 import android.widget.ImageView
-import android.widget.RatingBar
+
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -41,7 +41,6 @@ class RecipeDetailsFragment : Fragment() {
     private lateinit var recipeTitle: TextView
     private lateinit var tvMealCategory: TextView
     private lateinit var tvMealArea: TextView
-    private lateinit var ratingBar: RatingBar
     private lateinit var tvInstructions: TextView
     private lateinit var tvExpand: TextView
     private lateinit var tvIngredients: TextView
@@ -69,7 +68,6 @@ class RecipeDetailsFragment : Fragment() {
         recipeTitle = view.findViewById(R.id.recipeTitle)
         tvMealCategory = view.findViewById(R.id.tvMealCategory)
         tvMealArea = view.findViewById(R.id.tvMealArea)
-        ratingBar = view.findViewById(R.id.ratingBar)
         tvInstructions = view.findViewById(R.id.tvInstructions)
         tvExpand = view.findViewById(R.id.tvExpand)
         tvIngredients = view.findViewById(R.id.tvIngredients)
@@ -109,7 +107,7 @@ class RecipeDetailsFragment : Fragment() {
             }
         }
 
-        // زرار Show More/Show Less بتاع Instructions
+        // show More and show Less instructions
         tvExpand.setOnClickListener {
             isExpanded = !isExpanded
             tvInstructions.maxLines = if (isExpanded) Int.MAX_VALUE else 2
@@ -119,8 +117,8 @@ class RecipeDetailsFragment : Fragment() {
                 else
                     getString(R.string.show_more)
         }
-
-        // زرار Show More/Show Less بتاع الـ Ingredients
+        //random ghostly ingredients do not ask
+        //show less or show more ingredients
         tvExpand2.setOnClickListener {
             isExpanded2 = !isExpanded2
             tvIngredients.maxLines = if (isExpanded2) Int.MAX_VALUE else 2
@@ -159,7 +157,7 @@ class RecipeDetailsFragment : Fragment() {
                         youTubePlayer.cueVideo(videoId, 0f)
                     }
                 })
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 youtubePlayerView.visibility = View.GONE
                 webViewDetails.visibility = View.VISIBLE
 

@@ -16,6 +16,7 @@ import androidx.navigation.fragment.findNavController
 import com.example.githubrepotest2.R
 import com.example.githubrepotest2.dataManagement.AppDatabase
 import com.example.githubrepotest2.dataManagement.model.UserEntity
+import com.example.githubrepotest2.dataManagement.repo.UserRepo
 import kotlinx.coroutines.launch
 
 class RegisterFragment : Fragment() {
@@ -24,7 +25,7 @@ class RegisterFragment : Fragment() {
     private lateinit var passwordEditText: EditText
     private lateinit var registerButton: Button
     private lateinit var loginText: TextView
-
+    private val userRepo by lazy { UserRepo(AppDatabase.getDatabase(requireContext()).userDao()) }
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -40,7 +41,6 @@ class RegisterFragment : Fragment() {
         registerButton = view.findViewById(R.id.btnRegister)
         loginText = view.findViewById(R.id.tvGoLogin)
 
-        val userDao = AppDatabase.getDatabase(requireContext()).userDao()
 
         registerButton.setOnClickListener {
             val email = emailEditText.text.toString().trim()
@@ -57,10 +57,10 @@ class RegisterFragment : Fragment() {
                     Toast.makeText(requireContext(), "Password must be at least 6 characters", Toast.LENGTH_SHORT).show()
                 }
                 else -> {
-                    userDao.getUser(email).observe(viewLifecycleOwner, Observer { existingUser ->
+                    userRepo.getUser(email).observe(viewLifecycleOwner, Observer { existingUser ->
                         if (existingUser == null) {
                             lifecycleScope.launch {
-                                userDao.upsertUser(UserEntity(email, password))
+                                userRepo.upsertUser(UserEntity(email, password))
                             }
                             Toast.makeText(requireContext(), "Registered successfully!", Toast.LENGTH_SHORT).show()
                             findNavController().navigate(R.id.action_registerFragment_to_loginFragment)

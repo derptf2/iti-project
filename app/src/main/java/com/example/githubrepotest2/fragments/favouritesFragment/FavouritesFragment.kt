@@ -44,7 +44,7 @@ class FavouritesFragment : Fragment(R.layout.fragment_favourites) {
     private fun setupAdapter() {
         favouritesAdapter = FavouritesAdapter(
             meals = emptyList(),
-            onFavoriteClick = { meal ->  // meal is already a Meal object
+            onFavoriteClick = { meal ->
                 getCurrentUserEmail()?.let { email ->
                     viewModel.toggleFavorite(meal, email)
                 }

@@ -12,19 +12,15 @@ class FavouriteRepo(private val favouriteDao: FavouriteDao, private val mealDao:
         return favouriteDao.getFavourites(email)
     }
 
-    suspend fun checkMeal(email: String, mealID: String): Boolean {
-        return favouriteDao.checkMeal(email, mealID)
-    }
-
     suspend fun upsertFavourite(meal: Meal, email: String, mealRepo: MealRepository) {
         try {
-            // Use the new getMealById function
+            // Use the getMealById function to check for online updated meal, if failed use parameter meal
             val completeMeal = mealRepo.getMealById(meal.idMeal)?.copy(isFavorite = true)
                 ?: meal.copy(isFavorite = true)
 
             Log.d(TAG, "Upserting meal: ${completeMeal.idMeal}")
 
-            mealDao.upsertMeal(completeMeal)
+            mealDao.insertMeal(completeMeal)
             val favEntity = FavouriteEntity(email = email, mealID = meal.idMeal)
             favouriteDao.upsertFavourite(favEntity)
         } catch (e: Exception) {
@@ -37,7 +33,7 @@ class FavouriteRepo(private val favouriteDao: FavouriteDao, private val mealDao:
     }
     suspend fun deleteFavourite(meal: Meal, email: String) {
         Log.i(TAG, "deleteFavourite:called ")
-        mealDao.upsertMeal(meal.copy(isFavorite = false)) // Set isFavorite to false
+        mealDao.insertMeal(meal.copy(isFavorite = false))
         favouriteDao.deleteFavourite(email, meal.idMeal)
     }
 }

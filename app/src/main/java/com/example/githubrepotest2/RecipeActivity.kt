@@ -13,6 +13,7 @@ import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.appbar.MaterialToolbar
+import androidx.core.content.edit
 
 class RecipeActivity : AppCompatActivity() {
 
@@ -31,7 +32,7 @@ class RecipeActivity : AppCompatActivity() {
         val toolbarTitle = findViewById<TextView>(R.id.tvToolbarTitle)
         val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
-        getSupportActionBar()?.setDisplayShowTitleEnabled(false)
+        supportActionBar?.setDisplayShowTitleEnabled(false)
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
@@ -83,7 +84,7 @@ class RecipeActivity : AppCompatActivity() {
             }
             R.id.signout -> {
                 val sharedPref = getSharedPreferences("user", MODE_PRIVATE)
-                sharedPref.edit().clear().apply()
+                sharedPref.edit { clear() }
 
                 val intent = Intent(this, AuthActivity::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
@@ -91,7 +92,7 @@ class RecipeActivity : AppCompatActivity() {
                 finish()
                 true
             }
-            android.R.id.home -> { // زر الرجوع في الـ Toolbar
+            android.R.id.home -> { //return button in toolbar
                 onBackPressedDispatcher.onBackPressed()
                 true
             }

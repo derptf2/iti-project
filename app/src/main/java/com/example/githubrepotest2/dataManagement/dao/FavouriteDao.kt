@@ -15,8 +15,6 @@ interface FavouriteDao {
     """)
     suspend fun getFavourites(email: String?): List<Meal>
 
-    @Query("SELECT EXISTS(SELECT 1 FROM Favourite WHERE email = :email AND mealID = :mealID)")
-    suspend fun checkMeal(email: String, mealID: String): Boolean
     @Upsert
     suspend fun upsertFavourite(fav: FavouriteEntity)
 

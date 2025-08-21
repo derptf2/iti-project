@@ -6,15 +6,15 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.githubrepotest2.dataManagement.model.Meal
-import com.example.githubrepotest2.dataManagement.data.listItems.CategoryItem
+
 import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import com.example.githubrepotest2.dataManagement.repo.MealRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 class SearchViewModel(private val mealRepo: MealRepository, private val favRepo: FavouriteRepo) : ViewModel(){
-    private val _SearchList = MutableLiveData<List<Meal>>()
-    val SearchList: LiveData<List<Meal>> get() = _SearchList
+    private val _searchList = MutableLiveData<List<Meal>>()
+    val searchList: LiveData<List<Meal>> get() = _searchList
     private val _errorMessage = MutableLiveData<String?>()
     val errorMessage: LiveData<String?> get() = _errorMessage
     private val _favorites = MutableLiveData<List<Meal>>()
@@ -24,9 +24,9 @@ class SearchViewModel(private val mealRepo: MealRepository, private val favRepo:
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val response = mealRepo.searchMealByName(mealName)
-                    val meals = response?.meals ?: emptyList()
+                    val meals = response.meals ?: emptyList()
                     Log.d("SearchViewModel", "Search results: $meals")
-                    _SearchList.postValue(meals)
+                    _searchList.postValue(meals)
                     _errorMessage.postValue(null) // Clear any previous errors
             } catch (e: Exception) {
                 Log.e("SearchViewModel", "Exception: ${e.message}", e)
@@ -58,7 +58,7 @@ class SearchViewModel(private val mealRepo: MealRepository, private val favRepo:
                 }
 
                 // Update the random meal list with new favorite status
-                _SearchList.value?.let { currentList ->
+                _searchList.value?.let { currentList ->
                     val updatedList = currentList.map {
                         if (it.idMeal == meal.idMeal) {
                             it.copy(isFavorite = !isCurrentlyFavorite)
@@ -66,7 +66,7 @@ class SearchViewModel(private val mealRepo: MealRepository, private val favRepo:
                             it
                         }
                     }
-                    _SearchList.postValue(updatedList)
+                    _searchList.postValue(updatedList)
                 }
 
                 // Also update favorites list if needed
@@ -80,12 +80,9 @@ class SearchViewModel(private val mealRepo: MealRepository, private val favRepo:
 
     fun filterByCategory(category: String) {
         viewModelScope.launch(Dispatchers.IO) {
-            try {
                 val response = mealRepo.filterByCategory(category)
-                _SearchList.postValue(response.meals ?: emptyList())
-            } catch (e: Exception) {
-                _errorMessage.postValue("Category filter failed: ${e.message}")
-            }
+                _searchList.postValue(response.meals ?: emptyList())
+
         }
     }
 }

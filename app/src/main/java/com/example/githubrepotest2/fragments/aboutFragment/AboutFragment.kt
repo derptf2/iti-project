@@ -1,7 +1,7 @@
 package com.example.githubrepotest2.fragments.aboutFragment
 
 import android.content.Intent
-import android.net.Uri
+
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.example.githubrepotest2.R
+import androidx.core.net.toUri
 
 class AboutFragment : Fragment() {
 
@@ -43,7 +44,7 @@ class AboutFragment : Fragment() {
     private fun setupEmailClick(view: View, textViewId: Int, email: String) {
         view.findViewById<View>(textViewId).setOnClickListener {
             val intent = Intent(Intent.ACTION_SENDTO).apply {
-                data = Uri.parse("mailto:$email")
+                data = "mailto:$email".toUri()
                 putExtra(Intent.EXTRA_EMAIL, arrayOf(email))
                 putExtra(Intent.EXTRA_SUBJECT, "Regarding ${getString(R.string.app_name)}")
             }
@@ -54,9 +55,9 @@ class AboutFragment : Fragment() {
     private fun setupSocialClick(view: View, imageViewId: Int, url: String) {
         view.findViewById<View>(imageViewId).setOnClickListener {
             try {
-                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                val intent = Intent(Intent.ACTION_VIEW, url.toUri())
                 startActivity(intent)
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 Toast.makeText(requireContext(), "Couldn't open link", Toast.LENGTH_SHORT).show()
             }
         }

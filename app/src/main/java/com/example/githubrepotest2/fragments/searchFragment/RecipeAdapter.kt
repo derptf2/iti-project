@@ -1,4 +1,4 @@
-package com.example.githubrepotest2.recipeDetails
+package com.example.githubrepotest2.fragments.searchFragment
 
 import android.view.LayoutInflater
 import android.view.View
@@ -8,7 +8,6 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.githubrepotest2.R
-import com.example.githubrepotest2.dataManagement.data.listItems.Recipe
 import com.example.githubrepotest2.dataManagement.model.Meal
 
 class RecipeAdapter(
@@ -62,4 +61,3 @@ class RecipeAdapter(
     }
     override fun getItemCount(): Int = recipes.size
 }
-

@@ -46,29 +46,29 @@ class MealRepository(private val apiService: Api): MealsEndPoint {
         }
     }
     // Lists
-    override suspend fun listCategories(categoryName: String): ListResponse<CategoryItem> {
-        return apiService.mealEndpoint.listCategories(categoryName)
+    override suspend fun listCategories(c: String): ListResponse<CategoryItem> {
+        return apiService.mealEndpoint.listCategories(c)
     }
 
 
-    override suspend fun listAreas(areaName: String): ListResponse<AreaItem> {
-        return  apiService.mealEndpoint.listAreas(areaName)
+    override suspend fun listAreas(a: String): ListResponse<AreaItem> {
+        return  apiService.mealEndpoint.listAreas(a)
     }
 
-    override suspend fun listIngredients(ingredientName:String): ListResponse<IngredientItem> {
-        return  apiService.mealEndpoint.listIngredients(ingredientName)
+    override suspend fun listIngredients(i:String): ListResponse<IngredientItem> {
+        return  apiService.mealEndpoint.listIngredients(i)
     }
 
     // Filters
-    override suspend fun filterByCategory(category: String): FilterResponse<Meal> {
-        return  apiService.mealEndpoint.filterByCategory(category)
+    override suspend fun filterByCategory(c: String): FilterResponse<Meal> {
+        return  apiService.mealEndpoint.filterByCategory(c)
     }
 
-    override suspend fun filterByArea(area: String): FilterResponse<Meal> {
-        return  apiService.mealEndpoint.filterByArea(area)
+    override suspend fun filterByArea(c: String): FilterResponse<Meal> {
+        return  apiService.mealEndpoint.filterByArea(c)
     }
 
-    override suspend fun filterByIngredient(ingredient: String): FilterResponse<Meal> {
-        return  apiService.mealEndpoint.filterByIngredient(ingredient)
+    override suspend fun filterByIngredient(c: String): FilterResponse<Meal> {
+        return  apiService.mealEndpoint.filterByIngredient(c)
     }
 }

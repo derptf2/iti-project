@@ -44,7 +44,7 @@ class FavouritesViewModel(
                     favRepo.upsertFavourite(completeMeal, email, mealRepo)
                 }
 
-                // Update the random meal list with new favorite status
+                // Update the favorites list with new favorite status
                 _favorites.value?.let { currentList ->
                     val updatedList = currentList.map {
                         if (it.idMeal == meal.idMeal) {
@@ -56,7 +56,6 @@ class FavouritesViewModel(
                     _favorites.postValue(updatedList)
                 }
 
-                // Also update favorites list if needed
                 getFavorites(email)
             } catch (e: Exception) {
                 Log.e("HomeViewModel", "Error toggling favorite", e)

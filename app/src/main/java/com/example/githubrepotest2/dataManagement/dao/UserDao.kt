@@ -2,7 +2,7 @@ package com.example.githubrepotest2.dataManagement.dao
 
 import androidx.lifecycle.LiveData
 import androidx.room.Dao
-import androidx.room.Delete
+
 import androidx.room.Query
 import androidx.room.Upsert
 import com.example.githubrepotest2.dataManagement.model.UserEntity
@@ -15,7 +15,4 @@ interface UserDao {
 
     @Upsert
     suspend fun upsertUser(userEntity: UserEntity)
-
-    @Delete
-    suspend fun deleteUser(userEntity: UserEntity)
 }

@@ -20,9 +20,7 @@ import com.example.githubrepotest2.R
 import com.example.githubrepotest2.dataManagement.AppDatabase
 import com.example.githubrepotest2.dataManagement.data.Api
 import com.example.githubrepotest2.dataManagement.model.Meal
-import com.example.githubrepotest2.recipeDetails.RecipeAdapter
 import kotlinx.coroutines.launch
-import androidx.recyclerview.widget.RecyclerView
 import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import com.example.githubrepotest2.dataManagement.repo.MealRepository
 import com.example.githubrepotest2.databinding.FragmentSearchBinding
@@ -141,7 +139,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
 
     private fun setupObservers() {
         // Observe search results
-        viewModel.SearchList.observe(viewLifecycleOwner) { meals ->
+        viewModel.searchList.observe(viewLifecycleOwner) { meals ->
             mealList.clear()
             meals?.let { mealList.addAll(it) }
             adapter.notifyDataSetChanged()
@@ -150,7 +148,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
             viewModel.favorites.observe(viewLifecycleOwner) { favorites ->
                 favorites?.let {
                     // Update the adapter if needed
-                    viewModel.SearchList.value?.let { currentMeals ->
+                    viewModel.searchList.value?.let { currentMeals ->
                         val updatedMeals = currentMeals.map { meal ->
                             meal.copy(isFavorite = favorites.any { it.idMeal == meal.idMeal })
                         }
@@ -191,10 +189,10 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
                     selectedButton = this
                     selectedCategory = item
 
-                    lifecycleScope.launch { filterMeals(item) }
+                    lifecycleScope.launch { viewModel.filterByCategory(item) }
                 }
             }
-
+                // for adding padding between buttons
             val params = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
@@ -208,19 +206,9 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
         }
     }
 
-    private suspend fun filterMeals(filterValue: String) {
-        try {
-            viewModel.filterByCategory(filterValue)
-        } catch (e: Exception) {
-            Log.e("SearchFragment", "Filtering failed", e)
-            withContext(Dispatchers.Main) {
-                toggleNoResultsVisibility(true)
-            }
-        }
-    }
 
     private fun toggleNoResultsVisibility(show: Boolean) {
-        binding.llNoResults?.visibility = if (show) View.VISIBLE else View.GONE
+        binding.llNoResults.visibility = if (show) View.VISIBLE else View.GONE
         binding.rvSearch.visibility = if (show) View.GONE else View.VISIBLE
     }
 

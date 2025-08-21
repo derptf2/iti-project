@@ -10,7 +10,7 @@ import com.example.githubrepotest2.dataManagement.model.Meal
 interface MealDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun upsertMeal(mealDataBase: Meal)
+    suspend fun insertMeal(mealDataBase: Meal)
 
 
     @Query("SELECT * FROM meal where mealName Like :mealName")

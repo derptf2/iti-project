@@ -7,7 +7,7 @@ import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import com.example.githubrepotest2.dataManagement.repo.MealRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlin.collections.map
+
 
 class RecipeDetailsViewModel(
     private val favRepo: FavouriteRepo,
@@ -47,17 +47,6 @@ class RecipeDetailsViewModel(
                     favRepo.upsertFavourite(completeMeal, email, mealRepo)
                 }
 
-                // Update the random meal list with new favorite status
-                _userFavorites.value?.let { currentList ->
-                    val updatedList = currentList.map {
-                        if (it.idMeal == meal.idMeal) {
-                            it.copy(isFavorite = !isCurrentlyFavorite)
-                        } else {
-                            it
-                        }
-                    }
-                    _userFavorites.postValue(updatedList)
-                }
 
                 // Also update favorites list if needed
                 getFavorites(email)
