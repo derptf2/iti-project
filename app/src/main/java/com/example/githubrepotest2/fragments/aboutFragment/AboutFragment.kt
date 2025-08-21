@@ -43,7 +43,7 @@ class AboutFragment : Fragment() {
     private fun setupEmailClick(view: View, textViewId: Int, email: String) {
         view.findViewById<View>(textViewId).setOnClickListener {
             val intent = Intent(Intent.ACTION_SENDTO).apply {
-                data = Uri.parse("mailto:") // Only email apps should handle this
+                data = Uri.parse("mailto:$email")
                 putExtra(Intent.EXTRA_EMAIL, arrayOf(email))
                 putExtra(Intent.EXTRA_SUBJECT, "Regarding ${getString(R.string.app_name)}")
             }

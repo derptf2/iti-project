@@ -32,7 +32,6 @@
     <string name="favorite_iconn">Favorite icon</string>
     <string name="favorite">Favorite</string>
     <string name="back">Back</string>
-    <string name="ingredients">Ingredients</string>
     <string name="sign_out">Sign Out</string>
     <string name="about">About</string>
     <string name="show_more">show_more</string>
@@ -54,4 +53,5 @@
     <string name="aya_email">ayamohamed112003@gmail.com</string>
 
     <string name="copyright_year">© 2025 Ain Shams University</string>
+    <string name="ingredients">Ingredients</string>
 </resources>
