@@ -67,16 +67,6 @@ class RecipeDetailsViewModel(
         }
     }
 
-//    fun getUserFavourites(email: String) {
-//        viewModelScope.launch(Dispatchers.IO) {
-//            try {
-//                val list: List<Meal> = favRepo.getFavourites(email)
-//                _userFavorites.postValue(list)
-//            } catch (e: Exception) {
-//                Log.e("RecipeDetailsVM", "Error getting favorites", e)
-//            }
-//        }
-//    }
     fun getFavorites(email: String?) {
         viewModelScope.launch(Dispatchers.IO) {
             val favoritesList = favRepo.getFavourites(email)
@@ -84,18 +74,5 @@ class RecipeDetailsViewModel(
 
         }
     }
-//    fun insertFavourite(meal: Meal, email: String) {
-//        viewModelScope.launch(Dispatchers.IO) {
-//            favRepo.upsertFavourite(meal, email, mealRepo)
-//            getUserFavourites(email)
-//        }
-//    }
-//
-//    fun deleteUserFavourite(meal: Meal, email: String) {
-//        viewModelScope.launch(Dispatchers.IO) {
-//            favRepo.deleteFavourite(meal, email)
-//            getUserFavourites(email)
-//        }
-//    }
 }
 

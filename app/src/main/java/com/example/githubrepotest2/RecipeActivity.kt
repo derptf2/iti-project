@@ -56,7 +56,7 @@ class RecipeActivity : AppCompatActivity() {
                     toolbarTitle.text = "About Creators"
                 }
                 R.id.detailsFragment -> {
-                    bottomNavigationView.visibility = View.GONE
+                    bottomNavigationView.visibility = View.VISIBLE
                     supportActionBar?.setDisplayHomeAsUpEnabled(true)
                     toolbarTitle.text = "Recipe Explorer"
                 }

@@ -91,11 +91,11 @@
                 android:id="@+id/tvInstructions"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:maxLines="3"
+                android:maxLines="2"
+                android:layout_marginStart="12dp"
                 android:textColor="@android:color/darker_gray"
                 android:textSize="16sp"
-                tools:text=" 1. \n 2. \n 3. " />
+                tools:text="" />
 
             <TextView
                 android:id="@+id/tvExpand"
@@ -109,13 +109,52 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:text="@string/ingredients"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/black" />
+
+            <TextView
+                android:id="@+id/tvIngredients"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxLines="2"
+                android:layout_marginStart="12dp"
+                android:textColor="@android:color/darker_gray"
+                android:textSize="16sp"
+                tools:text="" />
+
+            <TextView
+                android:id="@+id/tvExpand2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:text="@string/show_more"
+                android:textColor="#F0940B"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+
+            <com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTubePlayerView
+                android:id="@+id/youtubePlayerView"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_marginTop="8dp"
+                android:visibility="visible" />
 
             <WebView
                 android:id="@+id/webViewDetails"
                 android:layout_width="match_parent"
                 android:layout_height="220dp"
-                android:layout_margin="16dp"
-                android:visibility="visible"/>
+                android:layout_margin="8dp"
+                android:visibility="gone"/>
 
         </LinearLayout>
     </ScrollView>
