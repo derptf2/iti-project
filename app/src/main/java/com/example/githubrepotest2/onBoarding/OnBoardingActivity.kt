@@ -2,36 +2,28 @@ package com.example.githubrepotest2.onBoarding
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
-import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.viewpager2.widget.ViewPager2
+import androidx.core.content.edit
 import com.example.githubrepotest2.AuthActivity
 import com.example.githubrepotest2.R
 import com.example.githubrepotest2.dataManagement.data.listItems.OnBoardingItem
-import com.google.android.material.tabs.TabLayout
+import com.example.githubrepotest2.databinding.ActivityOnBoardingBinding
 import com.google.android.material.tabs.TabLayoutMediator
-import androidx.core.content.edit
 
 class OnBoardingActivity : AppCompatActivity() {
-
-    private val viewPager: ViewPager2 by lazy { findViewById(R.id.viewPager) }
-    private val nextBtn: Button by lazy { findViewById(R.id.btnNext) }
-    private val skipBtn: TextView by lazy { findViewById(R.id.tvSkip) }
-    private val indicator: TabLayout by lazy { findViewById(R.id.tabIndicator) }
+    private val binding by lazy { ActivityOnBoardingBinding.inflate(layoutInflater) }
+    private val sharedPref by lazy { getSharedPreferences("user", MODE_PRIVATE) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val sharedPref = getSharedPreferences("user", MODE_PRIVATE)
-        val onboardingCompleted = sharedPref.getBoolean("onboardingCompleted", false)
 
-        if (onboardingCompleted) {
+        if (sharedPref.getBoolean("onboardingCompleted", false)) {
             startActivity(Intent(this, AuthActivity::class.java))
             finish()
             return
         }
 
-        setContentView(R.layout.activity_on_boarding)
+        setContentView(binding.root)
 
         val items = listOf(
             OnBoardingItem(
@@ -52,27 +44,25 @@ class OnBoardingActivity : AppCompatActivity() {
         )
 
         val adapter = OnBoardingAdapter(items)
-        viewPager.adapter = adapter
+        binding.viewPager.adapter = adapter
 
-        TabLayoutMediator(indicator, viewPager) { _, _ -> }.attach()
+        TabLayoutMediator(binding.tabIndicator, binding.viewPager) { _, _ -> }.attach()
 
-        nextBtn.setOnClickListener {
-            if (viewPager.currentItem < items.size - 1) {
-                viewPager.currentItem += 1
+        binding.btnNext.setOnClickListener {
+            if (binding.viewPager.currentItem < items.size - 1) {
+                binding.viewPager.currentItem += 1
             } else {
                 finishOnboarding()
             }
         }
 
-        skipBtn.setOnClickListener {
+        binding.tvSkip.setOnClickListener {
             finishOnboarding()
         }
     }
 
     private fun finishOnboarding() {
-        val sharedPref = getSharedPreferences("user", MODE_PRIVATE)
         sharedPref.edit { putBoolean("onboardingCompleted", true) }
-
         startActivity(Intent(this, AuthActivity::class.java))
         finish()
     }
