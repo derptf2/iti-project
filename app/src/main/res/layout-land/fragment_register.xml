@@ -16,9 +16,7 @@
         android:orientation="horizontal"
         android:padding="24dp">
 
-        <!-- Left side: Title -->
 
-        <!-- Right side: Form -->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/linearLayout"
             android:layout_width="wrap_content"

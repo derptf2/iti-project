@@ -9,30 +9,29 @@ import androidx.core.view.WindowInsetsCompat
 import com.example.githubrepotest2.dataManagement.AppDatabase
 import com.example.githubrepotest2.dataManagement.repo.FavouriteRepo
 import com.example.githubrepotest2.dataManagement.repo.UserRepo
+import com.example.githubrepotest2.onBoarding.OnBoardingActivity
 import kotlin.getValue
 
 class AuthActivity : AppCompatActivity() {
 
-    private val userDao by lazy { AppDatabase.getDatabase(this).userDao() }
-    private val userRepo by lazy { UserRepo(userDao) }
-
-    private val mealDao by lazy { AppDatabase.getDatabase(this).mealDao() }
-
-    private val favouriteDao by lazy { AppDatabase.getDatabase(this).favoriteDao() }
-    private val favouriteRepo by lazy { FavouriteRepo(favouriteDao, mealDao) }
-
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val sharedPref = getSharedPreferences("user", MODE_PRIVATE)
+        val onboardingCompleted = sharedPref.getBoolean("onboardingCompleted", false)
         val isLoggedIn = sharedPref.getBoolean("isLoggedIn", false)
 
-        if (isLoggedIn) {
-            startActivity(Intent(this, RecipeActivity::class.java))
-            finish()
-        } else {
-            enableEdgeToEdge()
-            setContentView(R.layout.activity_auth)
+        when {
+            !onboardingCompleted -> {
+                startActivity(Intent(this, OnBoardingActivity::class.java))
+                finish()
+            }
+            isLoggedIn -> {
+                startActivity(Intent(this, RecipeActivity::class.java))
+                finish()
+            }
+            else -> {
+                enableEdgeToEdge()
+                setContentView(R.layout.activity_auth)
 
             ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
                 val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -41,4 +40,5 @@ class AuthActivity : AppCompatActivity() {
             }
         }
     }
+}
 }

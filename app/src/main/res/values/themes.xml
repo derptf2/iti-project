@@ -3,7 +3,7 @@
     <style name="Base.Theme.GithubRepoTest2" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
-        <item name="colorControlNormal">@color/black</item>
+        <item name="android:statusBarColor">#FF5722</item> <!-- change to your color -->
     </style>
 
     <style name="Theme.GithubRepoTest2" parent="Base.Theme.GithubRepoTest2" />
